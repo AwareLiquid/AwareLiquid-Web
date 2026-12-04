@@ -312,6 +312,7 @@
       <a class="btn" href="https://testflight.apple.com/join/8D19QwQq">iOS · TestFlight</a>
     </div>
     <p class="platform-note"><span data-i18n="dl.all">海外 / GitHub 下载 →</span> <a href="https://github.com/AwareLiquid/HyperCode/releases/latest/download/hypercode-desktop-win-x64.exe" style="color:var(--fg)">Windows</a> · <a href="https://github.com/AwareLiquid/HyperCode/releases/latest/download/hypercode-desktop-mac-arm64.dmg" style="color:var(--fg)">macOS Apple 芯片</a> · <a href="https://github.com/AwareLiquid/HyperCode/releases/latest/download/hypercode-desktop-mac-x64.dmg" style="color:var(--fg)">macOS Intel</a> · <a href="https://github.com/AwareLiquid/HyperCode/releases" style="color:var(--fg)">全部版本</a></p>
+    <p class="platform-note">国内镜像打不开？页面会自动切到 <a href="https://awareliquid.ai/downloads/hypercode/hypercode-desktop-win-x64.exe" style="color:var(--fg)">awareliquid.ai 全球备用线路</a>（美国节点，速度较慢但可用）。</p>
     <div class="smartscreen-note">
       <span data-i18n="dl.ss"><strong>Windows 提示</strong>：当前安装包尚未做代码签名，首次运行若出现「Microsoft Defender SmartScreen 已阻止无法识别的应用」，请点击「更多信息」→「仍要运行」。国内下载已切换到阿里云镜像，速度会明显快于 GitHub。</span>
       <span data-i18n="dl.mac"><strong>macOS 提示</strong>：0.1.28 起已使用 Apple Developer 签名并完成公证，正常情况下可直接打开。如系统仍提示，请在「系统设置 → 隐私与安全性」中允许一次。</span>
@@ -385,6 +386,30 @@
     <p style="margin-top:14px;"><a href="https://nav4ai.com/" target="_blank" rel="noopener noreferrer"><img src="https://nav4ai.com/badge-4x1-v1-dark.svg" alt="Featured on nav4ai" style="width: 160px; height: 40px; object-fit: contain;" /></a></p>
   </footer>
 </div>
+
+<script>
+// If the Aliyun mirror is unreachable from the visitor's network, switch every
+// download button to the awareliquid.ai mirror before the click happens.
+(function () {
+  var links = Array.prototype.slice.call(
+    document.querySelectorAll('a[href^="https://smartsync.vip/downloads/hypercode/"]')
+  );
+  if (!links.length) return;
+  fetch("https://smartsync.vip/downloads/hypercode/SHA256SUMS.txt", {
+    method: "HEAD",
+    mode: "no-cors",
+    cache: "no-store",
+    signal: AbortSignal.timeout ? AbortSignal.timeout(6000) : undefined
+  }).catch(function () {
+    links.forEach(function (link) {
+      link.href = link.href.replace(
+        "https://smartsync.vip/downloads/hypercode/",
+        "https://awareliquid.ai/downloads/hypercode/"
+      );
+    });
+  });
+})();
+</script>
 
 <script>
 // ── i18n (en/zh) ──
