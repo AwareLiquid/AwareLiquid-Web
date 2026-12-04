@@ -4,7 +4,9 @@ Target: finance professionals in Hong Kong, Singapore, London and New York (IB /
 Primary asset: https://awareliquid.ai/ai-for-finance
 Secondary asset: the free valuation tool at https://awareliquid.ai/valuation
 
-Rules:
+Before you post:
+- Run one real, non-confidential workflow (a fictional CIM, a public 10-K, or a sample model) and capture the actual output. Replace the illustrative numbers in these drafts with what you actually got.
+- If the agent needed a correction, say so. The credibility comes from showing the assumptions and the review step, not from claiming a perfect first pass.
 - Use non-confidential or fictional files in every public demo.
 - Never claim the output is investment advice or ready to send without review.
 - One real workflow beats ten feature lists.
