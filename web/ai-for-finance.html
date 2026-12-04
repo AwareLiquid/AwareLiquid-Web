@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI for Finance — DCF, LBO, Memos & Contract Review | HyperCode</title>
+<meta name="description" content="HyperCode is an autonomous AI analyst for finance professionals. Turn a ticker, a CIM or a contract into a DCF, an investment memo, a comps table or a risk review. Desktop runs locally; iPhone/iPad workspace available.">
+<link rel="canonical" href="https://awareliquid.ai/ai-for-finance">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI for Finance — DCF, LBO, Memos & Contract Review | HyperCode">
+<meta property="og:description" content="One instruction. A finished DCF, investment memo or contract risk review. Built for finance professionals who need output, not another chatbot.">
+<meta property="og:url" content="https://awareliquid.ai/ai-for-finance">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI for Finance — HyperCode">
+<meta name="twitter:description" content="DCF, comps, LBO, CIM memos and contract review — one instruction, finished deliverables.">
+<script type="application/ld+json">
+[
+{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://awareliquid.ai/#hypercode","name":"HyperCode","alternateName":["HyperWork","HyperCode AI"],"applicationCategory":"FinanceApplication","operatingSystem":"Windows 10, Windows 11, macOS, iOS, iPadOS","description":"An autonomous AI analyst for finance professionals: DCF, trading comps, LBO, CIM summaries, investment memos and contract review. Desktop runs locally; the iPhone/iPad workspace runs in the cloud.","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY","description":"Free trial with credits; BYOK free; Pro from ¥59/month"},"publisher":{"@type":"Organization","name":"AwareLiquid","url":"https://awareliquid.ai"},"featureList":["DCF, trading comps and LBO models","CIM and data-room summarization into investment memos","Contract clause and risk review","Company and market research with sources","Long-running tasks with checkpoints and verification","Desktop local run; iPhone/iPad cloud workspace"]},
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AwareLiquid","item":"https://awareliquid.ai/"},{"@type":"ListItem","position":2,"name":"AI for Finance","item":"https://awareliquid.ai/ai-for-finance"}]},
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is HyperCode just ChatGPT with a finance prompt?","acceptedAnswer":{"@type":"Answer","text":"No. HyperCode plans multi-step work, reads your files, runs calculations, uses a browser, and saves finished artifacts. It is built for tasks that take hours, not one reply."}},
+{"@type":"Question","name":"Can it read Excel, PDF and CIM files?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can add PDFs, CSV/Excel exports, documents and web pages. The agent summarizes the source, builds the model or memo, and keeps the assumptions visible for review."}},
+{"@type":"Question","name":"Does my confidential deal data leave my machine?","acceptedAnswer":{"@type":"Answer","text":"The desktop version runs locally, so files and models stay on your computer. The iPhone/iPad version uses an account-isolated cloud workspace. Choose the deployment that matches your firm's policy and review the privacy policy."}},
+{"@type":"Question","name":"Is the iPhone app available in my country?","acceptedAnswer":{"@type":"Answer","text":"HyperCode AI is available on the App Store in the US, Hong Kong, Taiwan, Singapore and other regions. The desktop app can be downloaded worldwide. Check the App Store listing for current availability."}},
+{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"There is a free trial with credits, a BYOK free tier with your own model key, and a Pro subscription from ¥59/month. The trial never auto-charges."}}
+]}
+]
+</script>
+<style>
+  :root { --bg:#0e0e10; --bg2:#16161a; --fg:#f5f5f7; --muted:#9a9aa5; --line:#26262c; --accent:#4f9dff; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--fg); font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
+  a { color:inherit; text-decoration:none; }
+  .nav { display:flex; align-items:center; justify-content:space-between; padding:14px 0; font-size:14px; }
+  .nav .brand { font-weight:700; letter-spacing:.4px; }
+  .nav .brand span { color:var(--muted); font-weight:400; }
+  .nav a { color:var(--muted); margin-left:22px; }
+  .nav a:hover { color:var(--fg); }
+  .hero { padding:48px 0 36px; text-align:center; }
+  .eyebrow { display:inline-block; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border:1px solid rgba(79,157,255,.35); border-radius:999px; padding:4px 12px; margin-bottom:18px; }
+  h1 { font-size:44px; line-height:1.15; letter-spacing:-1.2px; font-weight:800; max-width:820px; margin:0 auto; }
+  .sub { color:var(--muted); font-size:18px; max-width:700px; margin:18px auto 0; }
+  .cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:28px; }
+  .btn { display:inline-block; padding:12px 24px; border-radius:10px; font-weight:600; font-size:15px; border:1px solid var(--line); }
+  .btn:hover { border-color:var(--muted); }
+  .btn.primary { background:var(--fg); color:var(--bg); border-color:var(--fg); }
+  .btn.primary:hover { opacity:.88; }
+  .note { color:var(--muted); font-size:13px; margin-top:14px; }
+  section { padding:52px 0; border-top:1px solid var(--line); }
+  h2 { font-size:28px; letter-spacing:-.5px; text-align:center; margin-bottom:10px; }
+  .sec-sub { color:var(--muted); text-align:center; max-width:700px; margin:0 auto 34px; font-size:15px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  .card { background:var(--bg2); border:1px solid var(--line); border-radius:14px; padding:24px; }
+  .card h3 { font-size:17px; margin-bottom:8px; }
+  .card p { color:var(--muted); font-size:14px; }
+  .steps { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); counter-reset:step; }
+  .step { background:var(--bg2); border:1px solid var(--line); border-radius:14px; padding:24px; }
+  .step::before { counter-increment:step; content:counter(step); display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:8px; background:rgba(79,157,255,.14); color:var(--accent); font-weight:700; font-size:14px; margin-bottom:12px; }
+  .step h3 { font-size:16px; margin-bottom:6px; }
+  .step p { color:var(--muted); font-size:14px; }
+  .example { background:var(--bg2); border:1px solid var(--line); border-radius:14px; padding:26px; max-width:820px; margin:0 auto; }
+  .example .prompt { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; color:var(--fg); background:#0b0b0d; border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin-bottom:18px; }
+  .example ul { margin:0 0 0 20px; color:var(--muted); font-size:14px; }
+  .example li { margin:6px 0; }
+  .example .fine { color:var(--muted); font-size:12.5px; margin-top:16px; }
+  .trust { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); max-width:860px; margin:0 auto; }
+  .trust div { border-left:2px solid var(--accent); padding:2px 0 2px 14px; color:var(--muted); font-size:14px; }
+  .trust strong { color:var(--fg); display:block; font-size:15px; margin-bottom:2px; }
+  .faq { max-width:760px; margin:0 auto; }
+  .faq details { border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:10px; background:var(--bg2); }
+  .faq summary { font-weight:600; cursor:pointer; font-size:15px; }
+  .faq p { color:var(--muted); font-size:14px; margin-top:8px; }
+  .final { text-align:center; padding:56px 0 64px; }
+  .final h2 { margin-bottom:8px; }
+  .final p { color:var(--muted); margin-bottom:22px; }
+  footer { border-top:1px solid var(--line); padding:28px 0 44px; text-align:center; color:var(--muted); font-size:13px; }
+  footer a { color:var(--fg); }
+  @media (max-width:640px){ h1 { font-size:32px; } .sub { font-size:16px; } section { padding:40px 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a class="brand" href="/">AwareLiquid <span>/ HyperCode</span></a>
+    <div>
+      <a href="/hypercode">Product</a>
+      <a href="/valuation">Valuation tool</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">For finance professionals</div>
+    <h1>Your AI analyst for the work behind the deal.</h1>
+    <p class="sub">Turn a ticker, a CIM or a contract into a DCF, an investment memo, a comps table or a risk review. One instruction. Finished deliverables.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/AwareLiquid/HyperCode/releases/latest/download/hypercode-desktop-mac-arm64.dmg?utm_source=awareliquid&amp;utm_medium=finance_page&amp;utm_campaign=finance_launch">Download for macOS</a>
+      <a class="btn" href="https://apps.apple.com/app/id6826464018?pt=1183726&amp;ct=finance_page">Get the iPhone app</a>
+      <a class="btn" href="mailto:anmuning@awareliquid.ai?subject=HyperCode%20for%20finance%20walkthrough">Book a 15-min walkthrough</a>
+    </div>
+    <p class="note">Desktop runs locally · iPhone/iPad workspace available · No credit card for the free trial</p>
+  </header>
+
+  <section>
+    <h2>Built for the work that eats the week</h2>
+    <p class="sec-sub">Not another chat window. Give HyperCode the source and the question; it plans the work, runs the steps and saves the output.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Valuation</h3>
+        <p>DCF, trading comps and LBO from a ticker, a filing or a CIM. Build the model, test sensitivities, and keep the assumptions visible.</p>
+      </div>
+      <div class="card">
+        <h3>Deal memos</h3>
+        <p>Turn a CIM, data room or call notes into a structured investment memo with the thesis, risks and open questions.</p>
+      </div>
+      <div class="card">
+        <h3>Contract review</h3>
+        <p>Flag change-of-control, indemnity, MAC and liability clauses, then produce a redline-ready summary for counsel.</p>
+      </div>
+      <div class="card">
+        <h3>Research &amp; decks</h3>
+        <p>Company and market research with sources, then a first-draft IC deck outline — not a pile of links.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>From source to deliverable in three steps</h2>
+    <p class="sec-sub">The workflow is the product. You stay in review; the agent does the multi-step work.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Add the source</h3>
+        <p>A PDF, an Excel/CSV export, a ticker, a URL or a folder of documents.</p>
+      </div>
+      <div class="step">
+        <h3>Give one instruction</h3>
+        <p>“Build a 5-year DCF at a 12% WACC” or “Summarize this CIM into an IC memo.”</p>
+      </div>
+      <div class="step">
+        <h3>Review the output</h3>
+        <p>See the steps, assumptions and sources. The finished file stays in your workspace.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A worked example</h2>
+    <p class="sec-sub">What one instruction can produce, with the assumptions left where you can challenge them.</p>
+    <div class="example">
+      <div class="prompt">“Build a 5-year DCF for this SaaS company from the attached model. Base case, 12% WACC, 3% terminal growth. Show the sensitivity table and list every assumption you had to make.”</div>
+      <ul>
+        <li>Revenue build, margin bridge and unlevered free cash flow</li>
+        <li>WACC and terminal value, with the calculation shown</li>
+        <li>Bear / base / bull sensitivity table</li>
+        <li>Assumptions, source notes and open questions for the deal team</li>
+      </ul>
+      <p class="fine">Illustrative workflow. Outputs depend on the source data; always review before sending to an IC or client.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Confidential by design</h2>
+    <p class="sec-sub">Choose the deployment that matches your firm's policy.</p>
+    <div class="trust">
+      <div><strong>Desktop runs locally</strong>Your files and models stay on your machine. Bring your own model key if you prefer.</div>
+      <div><strong>Mobile is isolated</strong>The iPhone/iPad workspace is isolated per account, with approval before sensitive actions.</div>
+      <div><strong>You review the output</strong>Every send, delete or payment waits for your approval. Nothing is auto-sent.</div>
+      <div><strong>Sources stay attached</strong>Assumptions and source notes are part of the deliverable, not hidden in a chat log.</div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details open>
+        <summary>Is HyperCode just ChatGPT with a finance prompt?</summary>
+        <p>No. HyperCode plans multi-step work, reads your files, runs calculations, uses a browser and saves finished artifacts. It is built for tasks that take hours, not one reply.</p>
+      </details>
+      <details>
+        <summary>Can it read Excel, PDF and CIM files?</summary>
+        <p>Yes. Add PDFs, CSV/Excel exports, documents and web pages. The agent summarizes the source, builds the model or memo, and keeps the assumptions visible for review.</p>
+      </details>
+      <details>
+        <summary>Does my confidential deal data leave my machine?</summary>
+        <p>The desktop version runs locally, so files and models stay on your computer. The iPhone/iPad version uses an account-isolated cloud workspace. Choose the deployment that matches your firm's policy and review the <a href="/privacy" style="color:var(--accent)">privacy policy</a>.</p>
+      </details>
+      <details>
+        <summary>Is the iPhone app available in my country?</summary>
+        <p>HyperCode AI is on the App Store in the US, Hong Kong, Taiwan, Singapore and other regions. The desktop app can be downloaded worldwide. Check the <a href="https://apps.apple.com/app/id6826464018" style="color:var(--accent)">App Store listing</a> for current availability.</p>
+      </details>
+      <details>
+        <summary>How much does it cost?</summary>
+        <p>A free trial with credits, a BYOK free tier with your own model key, and Pro from ¥59/month. The trial never auto-charges.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="final">
+    <h2>Give it the deal work, not the busywork.</h2>
+    <p>Start with one real task and see the output.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/AwareLiquid/HyperCode/releases/latest/download/hypercode-desktop-win-x64.exe?utm_source=awareliquid&amp;utm_medium=finance_page&amp;utm_campaign=finance_launch">Download for Windows</a>
+      <a class="btn" href="https://apps.apple.com/app/id6826464018?pt=1183726&amp;ct=finance_page">Get the iPhone app</a>
+      <a class="btn" href="https://awareliquid.ai/hypercode">See all downloads</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><a href="/hypercode">HyperCode</a> · <a href="/valuation">Free valuation tool</a> · <a href="/ai-coworker">AI coworker</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+    <p style="margin-top:10px">© 2026 AwareLiquid · Shenzhen Sansi Dark Source Technology Co., Ltd.</p>
+  </footer>
+</div>
+</body>
+</html>
