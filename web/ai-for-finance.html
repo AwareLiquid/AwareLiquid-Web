@@ -95,11 +95,11 @@
     <h1>Your AI analyst for the work behind the deal.</h1>
     <p class="sub">Turn a ticker, a CIM or a contract into a DCF, an investment memo, a comps table or a risk review. One instruction. Finished deliverables.</p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/AwareLiquid/HyperCode/releases/latest/download/hypercode-desktop-mac-arm64.dmg?utm_source=awareliquid&amp;utm_medium=finance_page&amp;utm_campaign=finance_launch">Download for macOS</a>
+      <a class="btn primary" href="https://github.com/AwareLiquid/HyperCode/releases/latest/download/hypercode-desktop-win-x64.exe?utm_source=awareliquid&amp;utm_medium=finance_page&amp;utm_campaign=finance_launch">Download for Windows</a>
+      <a class="btn" href="https://github.com/AwareLiquid/HyperCode/releases/latest/download/hypercode-desktop-mac-arm64.dmg?utm_source=awareliquid&amp;utm_medium=finance_page&amp;utm_campaign=finance_launch">Download for macOS</a>
       <a class="btn" href="https://apps.apple.com/app/id6826464018?pt=1183726&amp;ct=finance_page">Get the iPhone app</a>
-      <a class="btn" href="mailto:anmuning@awareliquid.ai?subject=HyperCode%20for%20finance%20walkthrough">Book a 15-min walkthrough</a>
     </div>
-    <p class="note">Desktop runs locally · iPhone/iPad workspace available · No credit card for the free trial</p>
+    <p class="note">Desktop runs locally · iPhone/iPad workspace available · No credit card for the free trial · <a href="mailto:anmuning@awareliquid.ai?subject=HyperCode%20for%20finance%20walkthrough" style="color:var(--accent)">Book a 15-min walkthrough</a></p>
   </header>
 
   <section>
@@ -202,14 +202,41 @@
     <div class="cta">
       <a class="btn primary" href="https://github.com/AwareLiquid/HyperCode/releases/latest/download/hypercode-desktop-win-x64.exe?utm_source=awareliquid&amp;utm_medium=finance_page&amp;utm_campaign=finance_launch">Download for Windows</a>
       <a class="btn" href="https://apps.apple.com/app/id6826464018?pt=1183726&amp;ct=finance_page">Get the iPhone app</a>
-      <a class="btn" href="https://awareliquid.ai/hypercode">See all downloads</a>
+      <a class="btn" href="https://awareliquid.ai/hypercode?utm_source=ai-for-finance&amp;utm_medium=cta&amp;utm_campaign=finance_launch">See all downloads</a>
     </div>
   </div>
 
   <footer>
-    <p><a href="/hypercode">HyperCode</a> · <a href="/valuation">Free valuation tool</a> · <a href="/ai-coworker">AI coworker</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+    <p><a href="/hypercode?utm_source=ai-for-finance&amp;utm_medium=footer&amp;utm_campaign=finance_launch">HyperCode</a> · <a href="/valuation?utm_source=ai-for-finance&amp;utm_medium=footer&amp;utm_campaign=finance_launch">Free valuation tool</a> · <a href="/ai-coworker?utm_source=ai-for-finance&amp;utm_medium=footer&amp;utm_campaign=finance_launch">AI coworker</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
     <p style="margin-top:10px">© 2026 AwareLiquid · Shenzhen Sansi Dark Source Technology Co., Ltd.</p>
   </footer>
 </div>
+<script>
+// Preserve campaign attribution from a LinkedIn / newsletter link through the
+// download and App Store buttons. No cookies and no third-party script.
+(function () {
+  var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  var params = new URLSearchParams(location.search);
+  var stored = {};
+  try { stored = JSON.parse(localStorage.getItem("hc_utm") || "{}"); } catch (e) {}
+  for (var i = 0; i < keys.length; i++) {
+    var value = params.get(keys[i]);
+    if (value) stored[keys[i]] = value;
+  }
+  try { localStorage.setItem("hc_utm", JSON.stringify(stored)); } catch (e) {}
+  document.addEventListener("click", function (event) {
+    var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (!link) return;
+    try {
+      var url = new URL(link.href, location.href);
+      if (url.protocol !== "http:" && url.protocol !== "https:") return;
+      for (var key in stored) {
+        if (stored[key] && !url.searchParams.has(key)) url.searchParams.set(key, stored[key]);
+      }
+      link.href = url.toString();
+    } catch (e) {}
+  }, true);
+})();
+</script>
 </body>
 </html>
