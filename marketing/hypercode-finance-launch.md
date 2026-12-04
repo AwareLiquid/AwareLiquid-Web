@@ -57,6 +57,18 @@ An agent is useful only if it can hold that chain and show its work.
 
 That's the bar we're building against.
 
+## X / Twitter thread
+
+1/ Most "AI for finance" tools give you a chat answer. I wanted the actual deliverable: CIM → DCF → IC memo.
+
+2/ I gave HyperCode one instruction: "Read this CIM. Build a 5-year DCF at a 12% WACC and 3% terminal growth. Flag every assumption and list the open diligence questions."
+
+3/ It planned the steps, pulled the numbers, built the model, and returned the memo + assumptions I could challenge.
+
+4/ The point isn't speed. It's inspectability: every assumption and source is visible.
+
+5/ Desktop runs locally. Try it on a non-confidential file: https://awareliquid.ai/ai-for-finance
+
 ## 小红书 post
 
 在投行 / PE / 战投做估值，最耗时的从来不是 DCF 本身。
