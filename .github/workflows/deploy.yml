@@ -92,7 +92,7 @@ jobs:
           s = open(p).read()
           PATHS = "/vibe-coding /ai-coworker /ai-for-finance /best-ai-coding-2026 /raise /memory /smartsync-privacy /downloads/*"
           header = "\t@newpages path " + PATHS + "\n\thandle @newpages {\n"
-          body = "\t\t@noext not path_regexp \\.(html|css|js|png|xml|ico|json|txt)$\n\t\trewrite @noext {uri}.html\n\t\troot * /web\n\t\tfile_server\n\t}\n\n"
+          body = "\t\t@noext not path_regexp \\.(html|css|js|png|xml|ico|json|txt|exe|dmg|zip|pdf)$\n\t\trewrite @noext {uri}.html\n\t\troot * /web\n\t\tfile_server\n\t}\n\n"
           if "@newpages" in s:
               new = re.sub(r"@newpages path[^\n]*", "@newpages path " + PATHS, s)
               if new != s:
@@ -109,6 +109,12 @@ jobs:
           open(p, "w").write(s.replace(marker, header + body + marker, 1)); print("CADDY_PATCHED")
           PY
           ssh -i ~/.ssh/deploy_key root@45.76.18.203 "python3 /tmp/patch_caddy.py"
+          ssh -i ~/.ssh/deploy_key root@45.76.18.203 "docker exec caddy_prod caddy reload --config /etc/caddy/Caddyfile && echo CADDY_RELOADED"
+
+      - name: Serve installer extensions from the static root
+        run: |
+          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new scripts/patch_caddy_downloads.py root@45.76.18.203:/tmp/patch_caddy_downloads.py
+          ssh -i ~/.ssh/deploy_key root@45.76.18.203 "python3 /tmp/patch_caddy_downloads.py"
           ssh -i ~/.ssh/deploy_key root@45.76.18.203 "docker exec caddy_prod caddy reload --config /etc/caddy/Caddyfile && echo CADDY_RELOADED"
 
       - name: Verify live pages
