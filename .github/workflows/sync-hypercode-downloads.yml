@@ -1,0 +1,42 @@
+name: sync-hypercode-downloads
+
+# One-off / on-demand: mirror the latest HyperCode desktop installers on the
+# awareliquid.ai server, so there is a working download URL even when the
+# Aliyun mirror is unreachable from a user's network.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up SSH key
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.VULTR_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H 45.76.18.203 >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Download release assets on the site server
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new root@45.76.18.203 '
+            set -e
+            mkdir -p /root/M1/serve/static/downloads/hypercode
+            cd /root/M1/serve/static/downloads/hypercode
+            for f in hypercode-desktop-win-x64.exe hypercode-desktop-mac-arm64.dmg hypercode-desktop-mac-x64.dmg SHA256SUMS.txt; do
+              echo "fetching $f"
+              curl -fL --retry 3 --retry-delay 5 -o "$f" "https://github.com/AwareLiquid/HyperCode/releases/latest/download/$f"
+            done
+            ls -lh
+          '
+
+      - name: Verify the public download URL
+        run: |
+          for f in hypercode-desktop-win-x64.exe hypercode-desktop-mac-arm64.dmg SHA256SUMS.txt; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -I -L --max-time 60 "https://awareliquid.ai/downloads/hypercode/$f")
+            echo "$f -> $code"
+            test "$code" = "200"
+          done
