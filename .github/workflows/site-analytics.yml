@@ -1,0 +1,33 @@
+name: site-analytics
+
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Caddy log window, e.g. 24h, 168h"
+        required: false
+        default: "24h"
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up SSH key
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.VULTR_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H 45.76.18.203 >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Page views
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new root@45.76.18.203 \
+            "docker logs caddy_prod --since ${{ inputs.since }} 2>&1 | grep -oE '/(ai-for-finance|hypercode|valuation|ai-coworker)' | sort | uniq -c | sort -nr || true"
+
+      - name: Downloads
+        run: |
+          ssh -i ~/.ssh/deploy_key root@45.76.18.203 \
+            "docker logs caddy_prod --since ${{ inputs.since }} 2>&1 | grep -oE '/downloads/hypercode/[^ \"?]+' | sort | uniq -c | sort -nr || true"
