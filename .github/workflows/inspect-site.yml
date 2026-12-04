@@ -1,0 +1,31 @@
+name: inspect-site
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up SSH key
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.VULTR_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H 45.76.18.203 >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Inspect Caddy and static root
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new root@45.76.18.203 '
+            echo "=== Caddyfile ==="
+            cat /root/M1/deploy/Caddyfile
+            echo "=== Mounts ==="
+            docker inspect caddy_prod --format "{{json .Mounts}}"
+            echo "=== Static dirs ==="
+            find /root/M1/serve/static -maxdepth 3 -type d | head -40
+            echo "=== Downloads ==="
+            ls -lh /root/M1/serve/static/downloads/hypercode 2>/dev/null || true
+          '
