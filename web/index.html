@@ -31,9 +31,6 @@
 <!-- LLM / AI crawler discovery -->
 <link rel="alternate" type="text/plain" href="https://awareliquid.ai/llms.txt" title="LLM-readable summary">
 <link rel="alternate" type="text/plain" href="https://awareliquid.ai/llms-full.txt" title="LLM-readable full content">
-<!-- Performance -->
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <!-- Identity & mobile -->
 <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -109,7 +106,7 @@
 }
 ]
 </script>
-<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+
 <script>
 // ── marked.js offline fallback ────────────────────────────────────────────
 // Activates only if the CDN load fails. Supports bold, italic, inline code,
@@ -1240,8 +1237,8 @@ const I18N={
     'models.eyebrow':'Models','models.h2':'AwareLiquid Models',
     'models.paper':'Papers: <a href="/research">MT-LNN technical paper (EN / 中文) →</a>',
     'models.lead':'Every release is labeled by status: <strong>live</strong> (served on this site), <strong>download</strong> (weights published), or <strong>training</strong> (run in progress).',
-    'demo.eyebrow':'Live Demo','demo.h2':'Try Both Models in Your Browser',
-    'demo.lead':'Runs our own <strong>M1</strong> (TinyLlama-1.1B + a trained MT-LNN adapter). Optionally turn on <strong>Knowledge base (RAG)</strong> to ground answers in a sourced paper knowledge base, or <strong>Thinking</strong> for a slower self-consistency pass. Ask in English or Chinese.',
+    'demo.eyebrow':'Sample Demo','demo.h2':'Real Sample Outputs',
+    'demo.lead':'Real sample outputs from <strong>M1</strong> (TinyLlama-1.1B + a trained MT-LNN adapter). The interactive model runs on CPU (~1 token/s, about a minute per answer) — open the full-page demo to try it, with optional <strong>RAG</strong> and <strong>Thinking</strong>.',
     'demo.fullpage':'Open Full-Page Demo →',
     'demo.note':'Research-grade demo — quality is experimental. ',
     'demo.notelink':'What to expect →',
@@ -2274,6 +2271,28 @@ refresh();
     }
   }catch(e){}
 })();
+</script>
+<script>
+window.addEventListener('load',function(){
+  try{
+    var thread=document.getElementById('thread');
+    if(!thread) return;
+    var samples=[
+      ["Explain in one sentence why edge AI is useful.","Edge AI is useful because it allows for the processing of data in real-time, reducing latency and increasing efficiency."],
+      ["Write a short friendly greeting for a new user.","Hello there! Welcome to AwareLiquid."]
+    ];
+    var esc=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+    thread.innerHTML=samples.map(function(p){
+      return '<div class="turn user"><div class="bubble">'+esc(p[0])+'</div></div>'+
+             '<div class="turn assistant"><div class="who"><span class="av"><i></i></span> AwareLiquid</div><div class="bubble md"><p>'+esc(p[1])+'</p></div></div>';
+    }).join('');
+    thread.style.display='flex';
+    var w=document.getElementById('welcome'); if(w)w.style.display='none';
+    var bar=document.querySelector('.demo-bar'); if(bar)bar.style.display='none';
+    var comp=document.querySelector('.demo-composer'); if(comp)comp.style.display='none';
+    document.querySelectorAll('.think-row').forEach(function(t){t.style.display='none';});
+  }catch(e){}
+});
 </script>
 </body>
 </html>
