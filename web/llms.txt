@@ -1,7 +1,7 @@
 # HyperCode
 
-> HyperCode is AwareLiquid's flagship AI coding software & work assistant: one clear instruction, it works autonomously for hours until everything is done. Built-in domain skills for financial research, legal and academic work. Closed-source core, open downloads.
-> HyperCode 是 AwareLiquid 的旗舰 AI 编程软件与工作助手:一个清晰的任务指令,连续工作数小时,直到全部做完。内置金融研究、法律、学术等专业技能。核心闭源,下载开放。
+> HyperCode is AwareLiquid's flagship AI coding software & work assistant: one clear instruction, it works autonomously for hours until everything is done. Built-in domain skills for financial research, legal and academic work. Desktop apps for Windows and macOS, plus an iPhone/iPad App Store app. Closed-source core, open downloads.
+> HyperCode 是 AwareLiquid 的旗舰 AI 编程软件与工作助手:一个清晰的任务指令,连续工作数小时,直到全部做完。内置金融研究、法律、学术等专业技能。提供 Windows、macOS 桌面版与 iPhone/iPad App Store 版。核心闭源,下载开放。
 
 ## Contact
 - Website: https://awareliquid.ai/hypercode
@@ -46,7 +46,7 @@
 - DeepSeek-powered; bring your own API key
 - 229 built-in domain skills (financial research 55, legal 152, academic 20, PE fundraising), triggered by Chinese or English keywords
 - Cross-session memory; checkpoint recovery; background compaction; verification loops
-- Windows NSIS installer, macOS dmg (Apple Silicon + Intel)
+- Windows NSIS installer, macOS dmg (Apple Silicon + Intel), iPhone/iPad App Store app
 
 ## Data Cleaning - Scanned Archive Digitization (Service)
 
