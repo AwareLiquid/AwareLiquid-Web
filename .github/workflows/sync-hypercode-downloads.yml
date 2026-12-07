@@ -25,7 +25,7 @@ jobs:
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new root@45.76.18.203 '
             set -e
             DEST=/root/AwareLiquid-Web/web/downloads/hypercode
-            SRC=https://github.com/AwareLiquid/HyperCode/releases/download/v0.1.28
+            SRC=https://github.com/AwareLiquid/HyperCode/releases/latest/download
             mkdir -p "$DEST"
             cd "$DEST"
             rm -f hypercode-desktop-win-x64.exe hypercode-desktop-mac-arm64.dmg hypercode-desktop-mac-x64.dmg
