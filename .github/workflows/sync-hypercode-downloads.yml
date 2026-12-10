@@ -1,8 +1,9 @@
 name: sync-hypercode-downloads
 
-# One-off / on-demand: mirror the stable HyperCode desktop installers on the
-# awareliquid.ai server (the Caddy web root), so there is a working download
-# URL even when the Aliyun mirror is unreachable from a user's network.
+# Mirror the stable HyperCode desktop installers on the awareliquid.ai server
+# (the Caddy web root). Windows follows the latest GitHub release; macOS falls
+# back to v0.1.29 until a newer macOS build is published.
+
 on:
   workflow_dispatch:
 
@@ -25,15 +26,21 @@ jobs:
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new root@45.76.18.203 '
             set -e
             DEST=/root/AwareLiquid-Web/web/downloads/hypercode
-            SRC=https://github.com/AwareLiquid/HyperCode/releases/latest/download
+            WIN_SRC=https://github.com/AwareLiquid/HyperCode/releases/latest/download
+            MAC_FALLBACK=https://github.com/AwareLiquid/HyperCode/releases/download/v0.1.29
             mkdir -p "$DEST"
-            cd "$DEST"
-            rm -f hypercode-desktop-win-x64.exe hypercode-desktop-mac-arm64.dmg hypercode-desktop-mac-x64.dmg
-            for f in hypercode-desktop-win-x64.exe hypercode-desktop-mac-arm64.dmg hypercode-desktop-mac-x64.dmg; do
-              echo "fetching $f"
-              curl -fL --retry 3 --retry-delay 5 -o "$f" "$SRC/$f"
+            TMP=$(mktemp -d)
+            trap "rm -rf $TMP" EXIT
+            curl -fL --retry 3 --retry-delay 5 -o "$TMP/hypercode-desktop-win-x64.exe" "$WIN_SRC/hypercode-desktop-win-x64.exe"
+            for f in hypercode-desktop-mac-arm64.dmg hypercode-desktop-mac-x64.dmg; do
+              if ! curl -fL --retry 2 --retry-delay 5 -o "$TMP/$f" "$WIN_SRC/$f"; then
+                echo "macOS asset missing from latest; using v0.1.29 for $f"
+                curl -fL --retry 3 --retry-delay 5 -o "$TMP/$f" "$MAC_FALLBACK/$f"
+              fi
             done
-            sha256sum hypercode-desktop-win-x64.exe hypercode-desktop-mac-arm64.dmg hypercode-desktop-mac-x64.dmg > SHA256SUMS.txt
+            (cd "$TMP" && sha256sum hypercode-desktop-win-x64.exe hypercode-desktop-mac-arm64.dmg hypercode-desktop-mac-x64.dmg > SHA256SUMS.txt)
+            mv "$TMP"/* "$DEST"/
+            cd "$DEST"
             ls -lh
             cat SHA256SUMS.txt
           '
