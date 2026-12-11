@@ -1,0 +1,37 @@
+name: inspect-hypercode-tenant
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Set up SSH key
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.VULTR_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p 2222 -H 66.42.50.14 >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Inspect HyperCode tenant
+        run: |
+          set -euo pipefail
+          ssh -i ~/.ssh/deploy_key -p 2222 -o StrictHostKeyChecking=accept-new root@66.42.50.14 'bash -s' <<'REMOTE'
+          set -e
+          echo "--- host ---"
+          hostname
+          echo "--- source dirs ---"
+          ls -d /opt/hypercode /opt/hypercode/workbench /srv/hypercode 2>/dev/null || true
+          echo "--- containers ---"
+          docker ps --format '{{.Names}} {{.Image}} {{.Status}}' | grep -E 'hc-ws-cb6eac29c634|hypercode' || true
+          echo "--- tenant env ---"
+          grep -E 'HC_SERVER_IMAGE|HC_WORKER_IMAGE|HOST_PORT|PUBLIC_API_URL' /srv/hypercode/tenants/ws-cb6eac29c634.env 2>/dev/null || true
+          echo "--- worker log ---"
+          docker logs --tail 20 hc-ws-cb6eac29c634-worker-1 2>&1 || true
+          REMOTE
