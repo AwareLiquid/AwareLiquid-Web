@@ -101,6 +101,10 @@
   [dir="rtl"] .smartscreen-note { text-align:right; }
   [dir="rtl"] table.compare th, [dir="rtl"] table.compare td { text-align:right; }
   [dir="rtl"] .lang-btn { margin-left:0; margin-right:18px; }
+  /* Brand film */
+  .film-video { max-width:900px; margin:0 auto; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#000; }
+  .film-video video { display:block; width:100%; height:auto; }
+  .film-cap { text-align:center; color:var(--muted); font-size:13px; margin-top:14px; }
 </style>
 <script type="application/ld+json">
 {
@@ -233,6 +237,18 @@
     <p class="platform-note"><span data-i18n="hero.note">يعمل على Windows 10/11 وmacOS (Apple Silicon / Intel — انظر <a href="#download" style="color:var(--fg)">التحميلات</a>). بدون VPN · بدون إعداد · ثبّت وابدأ.</span></p>
   </header>
   <p class="platform-note" style="text-align:center">آخر تحديث: 7 ديسمبر 2026 · <a href="https://awareliquid.ai" style="color:var(--fg)">AwareLiquid</a></p>
+
+  <section id="film">
+    <h2>الفيلم التعريفي لـ HyperCode</h2>
+    <p class="sec-sub">أمر واحد واضح يعمل لساعات حتى إتمام كل شيء · تعرّف على HyperCode في 15 ثانية</p>
+    <div class="film-video">
+      <video controls autoplay muted loop playsinline preload="metadata" poster="/static/video/hypercode_teaser_poster.jpg">
+        <source src="/static/video/hypercode_teaser.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="film-cap">HyperCode × Awareness · Own Your Intelligence.</p>
+  </section>
+
 
 
   <div class="tldr">
