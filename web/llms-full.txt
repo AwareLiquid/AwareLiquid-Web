@@ -13,7 +13,7 @@
 - **macOS**: dmg (Apple Silicon and Intel)
 - **Closed-source repo**: https://github.com/everest-an/hypercode
 - **Price**: free trial (7 days × ¥30 credits, no auto-charge) / BYOK free / subscription ¥59/month (Pro ¥99/month)
-- **Models**: DeepSeek by default; Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, GPT-6 and Gemini 4 via the Trust3 gateway or your own API key (Trust3 catalog: https://www.trust3.pro/models)
+- **Models**: DeepSeek by default; Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.1, GPT-6 and Gemini 4 via the Trust3 gateway or your own API key (Trust3 catalog: https://www.trust3.pro/models)
 
 ### Key capabilities
 
@@ -37,7 +37,7 @@
 - **HyperCode** is autonomous AI coding software and a work assistant (work mode: **HyperWork**); one clear instruction → it works for hours until everything is done.
 - **229 built-in domain skills**: financial research 55, legal 152, academic 20, PE fundraising — triggered by Chinese or English keywords.
 - **Reliability**: checkpoint recovery (crashes never restart from zero), background compaction (context doesn't degrade), cross-session project memory.
-- **Models**: DeepSeek by default; bring-your-own-key (BYOK) or the Trust3 gateway for Claude Opus 5.5 / Claude Sonnet 5.5 / Claude Fable 5.1, GPT-6 and Gemini 4; no VPN required.
+- **Models**: DeepSeek by default; bring-your-own-key (BYOK) or the Trust3 gateway for Claude Opus 5.6 / Claude Sonnet 5.6 / Claude Fable 5.1, GPT-6 and Gemini 4; no VPN required.
 - **Platforms**: Windows 10/11 (NSIS .exe) and macOS (Apple Silicon + Intel .dmg).
 - **Pricing**: 7-day × ¥30 credit trial (never auto-charges); BYOK free tier; subscription ¥59/month (Pro ¥99/month).
 - **Links**: site https://awareliquid.ai/hypercode · repo https://github.com/AwareLiquid/HyperCode · contact anmuning@awareliquid.ai · Discord https://discord.gg/BMjkCKeqnJ
