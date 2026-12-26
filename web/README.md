@@ -16,13 +16,19 @@
 
 ## 部署
 
-Vultr 服务器：`/root/AwareLiquid-Web/web` bind-mount 到 mtlnn 容器
-`/app/serve/static`。更新流程：
+由 GitHub Actions 自动部署（`.github/workflows/deploy.yml`）：push 到 `main` 后，workflow 用 `VULTR_SSH_KEY`（repo secret）SSH 到 Vultr 服务器 `45.76.18.203`，依次执行：
 
-```bash
-cd /root/AwareLiquid-Web && git pull --ff-only origin main
-docker restart mtlnn_prod   # 静态文件是只读 mount，restart 后生效
-```
+1. `cd /root/AwareLiquid-Web && git fetch origin main && git reset --hard origin/main`
+2. `rsync` 把 `web/` 同步到 `/root/M1/serve/static/`（排除 `downloads/`）
+3. 热修流式空格（`scripts/patch_spacefix.py`）、`docker cp` 进 `mtlnn_sciqa`、重启并健康检查
+4. 更新并 reload Caddy（`/root/M1/deploy/Caddyfile`；安装包下载路由由 `scripts/patch_caddy_downloads.py` 维护）
+5. 逐页验证线上页面
+
+其它手动工作流：`ops-api.yml`（diag / restart / rebuild / rollback / download / fixroute / recover）、`sync-hypercode-downloads.yml`（把桌面安装包镜像到服务器 `web/downloads/hypercode` 并生成 `SHA256SUMS.txt`）、`site-analytics.yml`、`inspect-site.yml`。
+
+旧的应急手动方式（历史记录）：`cd /root/AwareLiquid-Web && git pull --ff-only origin main && docker restart mtlnn_prod`（当前实际服务容器以 deploy.yml 的 `mtlnn_sciqa` 为准）。
+
+**注意**：若 GitHub Actions 不可用（例如组织计费被锁，workflow 会在启动前失败），push 不会自动部署，需手动执行上述步骤，并以线上抓取结果为准。
 
 ## 设计原则
 

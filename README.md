@@ -6,7 +6,7 @@ AwareLiquid / MT-LNN 的**非模型资产仓库**（内部私有）：投资人 
 >
 > 2026-08-26 核实（此前本段写的是「官网源码不在本仓库」，已不成立，并且误导过一次改动）：把线上 9 个页面全部抓下来与 `web/` 逐字节比对，换行规范化后**全部相同**，且字节差精确等于各文件的 CRLF 行数（例如 `hypercode.html` 差 356 字节 = 356 个 CRLF）。唯一的变换是部署时 CRLF → LF。`sitemap.xml`、`robots.txt`、`llms.txt` 同理。
 >
-> **部署**：push 到 `main` 之后改动会自己上线，实测一小时内生效。具体触发机制（webhook / 定时 `git pull` / 人工）未查证，本仓库里也没有部署脚本；线上由 Caddy 提供（响应头 `Via: 1.1 Caddy`）。**push 之后请实际抓一次线上页面确认，不要假定即时生效** —— 曾因等了 15 分钟没变化就误判成「不会自动部署」。
+> **部署**：push 到 `main` 后由 GitHub Actions 自动部署（`.github/workflows/deploy.yml`，需要 `VULTR_SSH_KEY` secret）：SSH 到 Vultr 服务器 `45.76.18.203`，在 `/root/AwareLiquid-Web` 执行 `git fetch origin main && git reset --hard origin/main`，把 `web/` rsync 到 `/root/M1/serve/static/`（排除 `downloads/`），热修流式空格并 `docker cp` + 重启 `mtlnn_sciqa`，更新并 reload Caddy（`/root/M1/deploy/Caddyfile`），最后逐页 curl 验证线上页面。其它手动工作流：`ops-api.yml`（诊断/重启/回滚等）、`sync-hypercode-downloads.yml`（镜像桌面安装包 + `SHA256SUMS.txt`）、`site-analytics.yml`、`inspect-site.yml`。线上由 Caddy 提供（响应头 `Via: 1.1 Caddy`），M1 的 `serve/server.py` 同时提供模型 demo API（`/v1/completions` 等），其 `serve/static/` 在 git 里只有 `charts`，站点页面来自本仓库 `web/`。**push 之后仍请实际抓一次线上页面确认** —— Actions 不可用（例如组织计费问题导致 workflow 在启动前失败）时不会自动部署；历史上也曾因等待 15 分钟没变化就误判成「不会自动部署」。
 >
 > M1 仓库的 `serve/server.py` 提供的是模型 demo 的 API（`/v1/completions` 等）；它的 `serve/static/` 在 git 里只有 `charts`，不含站点页面。
 
