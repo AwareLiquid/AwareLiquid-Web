@@ -107,34 +107,6 @@
 ]
 </script>
 
-<script>
-// ── marked.js offline fallback ────────────────────────────────────────────
-// Activates only if the CDN load fails. Supports bold, italic, inline code,
-// code blocks, and paragraph splitting — sufficient for the demo's outputs.
-window.addEventListener('load', function(){
-  if(typeof marked !== 'undefined') return; // CDN succeeded
-  window.marked = {
-    parse: function(text){
-      if(!text) return '';
-      var e = function(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
-      // Code blocks
-      text = text.replace(/```[\w]*\n?([\s\S]*?)```/g, function(_,c){ return '<pre><code>'+e(c.trim())+'</code></pre>'; });
-      // Paragraphs
-      var paras = text.split(/\n{2,}/);
-      return paras.map(function(p){
-        p = p.trim(); if(!p) return '';
-        if(p.startsWith('<pre>')) return p;
-        p = p.replace(/`([^`]+)`/g, function(_,c){ return '<code>'+e(c)+'</code>'; });
-        p = p.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-        p = p.replace(/\*(.+?)\*/g, '<em>$1</em>');
-        p = p.replace(/\n/g, '<br>');
-        return '<p>'+p+'</p>';
-      }).join('');
-    }
-  };
-  console.warn('[demo] marked.js CDN unavailable — using inline fallback');
-});
-</script>
 <style>
 :root{
   --bg:#ffffff; --fg:#0d0d0d; --muted:#6b6b80; --line:#e8e8ef;
@@ -702,10 +674,17 @@ html[dir="rtl"] .stat-n,html[dir="rtl"] .glance-n{direction:ltr}
 <link rel="apple-touch-icon" href="/static/favicon-180.png?v=2"><script>/* Start fresh at the top on reload/back-forward. Without this the browser
    restores the previous scroll position (often the demo, far down the page),
    which reads as "the page jumps to the bottom on refresh". */if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
+<style>
+/* ── model film (replaces the former chat demo) ── */
+.model-film{position:relative;margin:0;max-width:980px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}
+.model-film video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.film-sound{position:absolute;right:14px;bottom:14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(14,14,16,.66);color:#f1f1f7;cursor:pointer;backdrop-filter:blur(6px)}
+.film-sound:hover,.film-sound:focus-visible{border-color:rgba(255,255,255,.6);background:rgba(14,14,16,.85)}
+</style>
 </head>
 <body>
 
-<a class="skip-nav" href="#demo">Skip to demo</a>
+<a class="skip-nav" href="#demo">Skip to model film</a>
 <!-- ── NAV ── -->
 <header class="nav" id="nav">
   <div class="container nav-inner">
@@ -718,7 +697,7 @@ html[dir="rtl"] .stat-n,html[dir="rtl"] .glance-n{direction:ltr}
       <a href="/models">Models</a>
       <a href="/cleaning">Data Cleaning</a>
       <a href="#industries">Use Cases</a>
-      <a href="#demo" aria-current="page">Demo</a>
+      <a href="#demo" aria-current="page">Film</a>
       <a href="/research">Research</a>
       <a href="/memory">Memory</a>
       <a href="/about">About</a>
@@ -731,7 +710,7 @@ html[dir="rtl"] .stat-n,html[dir="rtl"] .glance-n{direction:ltr}
         </svg>
       </button>
       <a class="btn btn-ghost" href="/research">Research</a>
-      <a class="btn btn-primary" href="#demo">Try Demo</a>
+      <a class="btn btn-primary" href="#demo">Watch Film</a>
     </div>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -758,7 +737,7 @@ html[dir="rtl"] .stat-n,html[dir="rtl"] .glance-n{direction:ltr}
         </div>
         <div class="hero-ctas">
           <a class="btn btn-primary btn-lg" href="/hypercode">Get HyperCode</a>
-          <a class="btn btn-ghost btn-lg" href="#demo">Try the live demo</a>
+          <a class="btn btn-ghost btn-lg" href="#demo">Watch the model film</a>
         </div>
       </div>
       <aside class="hero-visual" aria-hidden="true">
@@ -829,48 +808,21 @@ html[dir="rtl"] .stat-n,html[dir="rtl"] .glance-n{direction:ltr}
   </div>
 </section>
 
-<!-- ── DEMO ── -->
+<!-- ── MODEL FILM (replaces the former in-browser chat demo) ── -->
 <section class="section demo-section" id="demo">
   <div class="container">
     <div class="section-header">
-      <span class="eyebrow">Live Demo</span>
-      <h2>Try Both Models in Your Browser</h2>
-      <p class="section-lead">Runs our own <strong>M1</strong> (TinyLlama-1.1B + a trained MT-LNN adapter). Optionally turn on <strong>Knowledge base (RAG)</strong> to ground answers in a sourced paper knowledge base, or <strong>Thinking</strong> for a slower self-consistency pass. Ask in English or Chinese.</p>
+      <span class="eyebrow">Model Film</span>
+      <h2>Meet our model, on film.</h2>
+      <p class="section-lead">A short introduction to our own models: the attention-free <strong>O-Series</strong> with a <strong>0.381 MB</strong> carried state at any context length, and the <strong>M1</strong> cognitive engine — bio-inspired, CPU-only, built for the edge.</p>
     </div>
-    <div class="demo-widget">
-      <div class="demo-bar">
-        <div class="modelsel">
-          <select id="modelSel" aria-label="Select model">
-            <option value="/adapter">M1 · TinyLlama-1.1B + MT adapter</option>
-            <option value="">M1-128M · from-scratch hybrid</option>
-          </select>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px">
-          <button class="clear-btn" id="clearBtn" aria-label="Clear conversation">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
-            Clear
-          </button>
-          <div class="status"><span class="live" id="live"></span><span id="statusText">Connecting…</span></div>
-        </div>
-      </div>
-      <div class="demo-scroll" id="scroll">
-        <div class="welcome" id="welcome">
-          <p id="welcomeLead">Connecting…</p>
-          <div class="examples" id="examples"></div>
-        </div>
-        <div class="thread" id="thread" style="display:none;flex-direction:column;gap:20px"></div>
-      </div>
-      <div class="demo-composer">
-        <textarea id="input" rows="1" placeholder="Ask in English or Chinese…"></textarea>
-        <button class="send" id="send" disabled aria-label="Send">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M12 5l-6 6M12 5l6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-      <label class="think-row" style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-top:8px;cursor:pointer"><input type="checkbox" id="think"> Thinking β · slow / 自思考 · 慢 / التفكير · بطيء</label>
-      <label class="think-row" style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-top:6px;cursor:pointer"><input type="checkbox" id="rag"> Knowledge base (RAG) · 知识库检索 / قاعدة المعرفة</label>
-    </div>
-    <p class="demo-note">Research-grade demo — quality is experimental. <a href="/research">What to expect →</a></p>
-    <p style="text-align:center;margin-top:10px"><a href="/demo" class="btn btn-ghost" style="font-size:13.5px;display:inline-flex" id="fullpageLink">Open Full-Page Demo →</a></p>
+    <figure class="model-film">
+      <video id="modelFilm" autoplay muted loop playsinline preload="metadata" poster="/static/video/awareliquid_model_intro_poster.jpg" aria-label="AwareLiquid model introduction film">
+        <source src="/static/video/awareliquid_model_intro.mp4" type="video/mp4">
+      </video>
+      <button class="film-sound" id="filmSound" type="button" aria-label="Toggle film sound">Sound on</button>
+    </figure>
+    <p class="demo-note">Research-grade models — see the benchmarks and papers. <a href="/research">Read the research →</a></p>
   </div>
 </section>
 
@@ -954,7 +906,7 @@ html[dir="rtl"] .stat-n,html[dir="rtl"] .glance-n{direction:ltr}
           <span>128.6M params</span><span>12 layers · 832d</span><span>512-token window</span>
         </div>
         <div class="mc-cta">
-          <a class="btn btn-primary" href="#demo">Try the demo →</a>
+          <a class="btn btn-primary" href="#demo">Watch the model film →</a>
           <a class="btn btn-ghost btn-hf" href="https://huggingface.co/AwareLiquid/M1-128M" target="_blank" rel="noopener noreferrer">Weights on HuggingFace &darr;</a>
           <span class="mc-note label">Served by the native decoder on this site</span>
         </div>
@@ -970,7 +922,7 @@ html[dir="rtl"] .stat-n,html[dir="rtl"] .glance-n{direction:ltr}
           <span>1.1B base + 2.3M adapter</span><span>chat-capable</span><span>bilingual EN/ZH</span>
         </div>
         <div class="mc-cta">
-          <a class="btn btn-primary" href="#demo">Try the demo &rarr;</a>
+          <a class="btn btn-primary" href="#demo">Watch the model film &rarr;</a>
           <a class="btn btn-ghost btn-hf" href="https://huggingface.co/AwareLiquid/M1-TinyLlama-Adapter" target="_blank" rel="noopener noreferrer">Adapter on HuggingFace &darr;</a>
           <span class="mc-note label">24.8 MB checkpoint · replicate the live demo</span>
         </div>
@@ -1145,7 +1097,7 @@ html[dir="rtl"] .stat-n,html[dir="rtl"] .glance-n{direction:ltr}
     <nav class="footer-col" aria-label="Project navigation">
       <h4>Project</h4>
       <a href="/about">About</a>
-      <a href="#demo">Live Demo</a>
+      <a href="#demo">Model Film</a>
       <a href="https://github.com/AwareLiquid/M1" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord</a>
     </nav>
@@ -1195,9 +1147,6 @@ html[dir="rtl"] .stat-n,html[dir="rtl"] .glance-n{direction:ltr}
 
 <script>
 // ── mobile nav: toggle + close on link click ──
-// API_BASE is declared at script top so applyPageLang (invoked below) can
-// reference it without hitting the let temporal-dead-zone.
-let API_BASE='/adapter';
 const navToggle=document.getElementById('navToggle'),
       navLinks=document.getElementById('navLinks');
 navToggle.addEventListener('click',()=>navLinks.classList.toggle('open'));
@@ -1250,13 +1199,13 @@ window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{
 // ── i18n ──
 const I18N={
   en:{
-    'nav.demo':'Demo','nav.models':'Models','nav.research':'Research','nav.about':'About','nav.paper':'Paper','nav.github':'GitHub',
-    'nav.try':'Try Demo',
+    'nav.demo':'Film','nav.models':'Models','nav.research':'Research','nav.about':'About','nav.paper':'Paper','nav.github':'GitHub',
+    'nav.try':'Watch Film',
     'hero.title':'A brain-like model,',
     'hero.accent':'lightweight',
     'hero.title2':'for the edge.',
     'hero.sub':'AwareLiquid is a bio-inspired cognitive AI framework. The attention-free O-Series carries a fixed-size state instead of a growing KV-cache — constant state at any context length, running CPU-only. Built for lightweight edge deployment, not for the data center.',
-    'hero.cta1':'Get HyperCode','hero.cta2':'Try the live demo',
+    'hero.cta1':'Get HyperCode','hero.cta2':'Watch the model film',
     'hc.label':'Product','hc.h2':'HyperCode — an AI that finishes the work.',
     'hc.lead':'Give it one clear instruction and it works for hours until everything is done. 229 built-in domain skills across finance, law, academia and private equity. No VPN, no setup — one-click install on Windows and macOS.',
     'hc.cta':'Download HyperCode','hc.note':'v0.1.8 · Free trial',
@@ -1277,11 +1226,11 @@ const I18N={
     'models.eyebrow':'Models','models.h2':'AwareLiquid Models',
     'models.paper':'Papers: <a href="/research">MT-LNN technical paper (EN / 中文) →</a>',
     'models.lead':'Every release is labeled by status: <strong>live</strong> (served on this site), <strong>download</strong> (weights published), or <strong>training</strong> (run in progress).',
-    'demo.eyebrow':'Sample Demo','demo.h2':'Real Sample Outputs',
-    'demo.lead':'Real sample outputs from <strong>M1</strong> (TinyLlama-1.1B + a trained MT-LNN adapter). The interactive model runs on CPU (~1 token/s, about a minute per answer) — open the full-page demo to try it, with optional <strong>RAG</strong> and <strong>Thinking</strong>.',
+    'demo.eyebrow':'Model Film','demo.h2':'Meet our model, on film.',
+    'demo.lead':'A short introduction to our own models: the attention-free <strong>O-Series</strong> with a <strong>0.381 MB</strong> carried state at any context length, and the <strong>M1</strong> cognitive engine — bio-inspired, CPU-only, built for the edge.',
     'demo.fullpage':'Open Full-Page Demo →',
-    'demo.note':'Research-grade demo — quality is experimental. ',
-    'demo.notelink':'What to expect →',
+    'demo.note':'Research-grade models — see the benchmarks and papers. ',
+    'demo.notelink':'Read the research →',
     'demo.clear':'Clear','demo.placeholder':'Ask in English or Chinese…',
     'future.eyebrow':'The Multi-Agent Future','future.h2':'A Native Substrate for Cognitive Agents',
     'future.lead':'Transformers excel at static retrieval. AwareLiquid is built for something harder: agents that form episodic memories across sessions, coordinate through shared global workspace broadcasts, and continuously consolidate knowledge without catastrophic forgetting.',
@@ -1295,7 +1244,8 @@ const I18N={
     'footer.entity':'深圳三体暗源科技有限公司 Shenzhen Sansi Dark Source Technology Co., Ltd 版权所有',
     'footer.built':'Built on',
     'eco.label':'Incubation & Acceleration','eco.title':'In official incubator & accelerator programmes',
-    'skip.demo':'Skip to demo',
+    'skip.demo':'Skip to model film',
+    'film.soundOn':'Sound on','film.soundOff':'Sound off',
     'nav.industries':'Industries',
     'rail.t1':'Constant-memory evidence extended from 128k to 1M tokens',
     'rail.t2':'Battery state-of-health on real NASA cells',
@@ -1358,7 +1308,7 @@ const I18N={
     'vs.u4':'Targets episodic memory, agent cognition & adaptation',
     'footer.arch':'Architecture','footer.ewc':'EWC Results','footer.hebbian':'Hebbian Ablation',
     'footer.spatial':'Spatial Computing','footer.paperpdf':'Paper (PDF)',
-    'footer.about':'About','footer.livedemo':'Live Demo',
+    'footer.about':'About','footer.livedemo':'Model Film',
     'footer.modelapi':'Model API','footer.health':'Health',
     'footer.privacy2':'Privacy','footer.terms2':'Terms',
     'models.famEyebrow':'Research','models.famH2':'Research Projects',
@@ -1366,11 +1316,11 @@ const I18N={
     'mc.0.series':'M-Series','mc.0.status':'● Live on site','mc.0.name':'M1-128M',
     'mc.0.desc':'From-scratch hybrid — attention + liquid core in every layer. 50K-step run on WikiText-103, English text continuation.',
     'mc.0.meta':'<span>128.6M params</span><span>12 layers · 832d</span><span>512-token window</span>',
-    'mc.0.cta1':'Try the demo →','mc.0.cta2':'Download weights ↓','mc.0.note':'Served by the native decoder on this site',
+    'mc.0.cta1':'Watch the model film →','mc.0.cta2':'Download weights ↓','mc.0.note':'From-scratch hybrid · research prototype',
     'mc.1.series':'M-Series','mc.1.status':'● Live on site','mc.1.name':'M1 · TinyLlama-1.1B + MT v2s',
     'mc.1.desc':'Frozen TinyLlama-1.1B-Chat base with trained liquid-core residual adapters + LoRA. The conversational model — English and Chinese, with fast-weight memory across turns.',
     'mc.1.meta':'<span>1.1B base + 2.3M adapter</span><span>chat-capable</span><span>bilingual EN/ZH</span>',
-    'mc.1.cta1':'Try the demo →','mc.1.cta2':'Download adapter ↓','mc.1.note':'24.8 MB checkpoint · replicate the live demo',
+    'mc.1.cta1':'Watch the model film →','mc.1.cta2':'Download adapter ↓','mc.1.note':'24.8 MB checkpoint · adapter on HuggingFace',
     'mc.2.series':'O-Series','mc.2.status':'↓ Download','mc.2.name':'O1-48M',
     'mc.2.desc':'Attention-free O-series edge model, trained from scratch. Constant 0.381 MB carried state regardless of context — the O(1) memory line. Runs on CPU.',
     'mc.2.meta':'<span>48M params</span><span>attention-free</span><span>CPU-friendly</span>',
@@ -1421,11 +1371,11 @@ const I18N={
     'biz.c4k':'Engine','biz.c4t':'Open research','biz.c4d':'The MT-LNN architecture — continuous-time ODE, global workspace and liquid memory — with ablations, recipes and results open and reproducible.','biz.c4m':'<span>Open code</span><span>Reproducible</span><span>MIT</span>',
   },
   ar:{
-    'nav.demo':'العرض','nav.models':'النماذج','nav.research':'الأبحاث','nav.about':'عن الشركة','nav.paper':'الورقة','nav.github':'GitHub',
-    'nav.try':'جرّب العرض','nav.industries':'المجالات','nav.hypercode':'HyperCode','nav.cleaning':'تنظيف البيانات',
+    'nav.demo':'الفيلم','nav.models':'النماذج','nav.research':'الأبحاث','nav.about':'عن الشركة','nav.paper':'الورقة','nav.github':'GitHub',
+    'nav.try':'شاهد الفيلم','nav.industries':'المجالات','nav.hypercode':'HyperCode','nav.cleaning':'تنظيف البيانات',
     'hero.title':'نموذج شبيه بالدماغ،','hero.accent':'خفيف الوزن','hero.title2':'للحافة.',
     'hero.sub':'AwareLiquid إطار ذكاء اصطناعي معرفي مستوحى من الأحياء. سلسلة O الخالية من الانتباه تحمل حالة ثابتة الحجم بدل ذاكرة KV المتنامية — ثابتة عند أي طول سياق، وتعمل على المعالج فقط. مصمم للنشر الحافّي الخفيف لا لمراكز البيانات.',
-    'hero.cta1':'احصل على HyperCode','hero.cta2':'جرّب العرض المباشر',
+    'hero.cta1':'احصل على HyperCode','hero.cta2':'شاهد فيلم النموذج',
     'hc.label':'المنتج','hc.h2':'HyperCode — ذكاء اصطناعي يُنهي العمل.',
     'hc.lead':'أعطه تعليمة واحدة واضحة فيعمل لساعات حتى يُنجز كل شيء. أكثر من 229 مهارة مدمجة في المالية والقانون والأكاديميا والاستثمار الخاص. بلا VPN وبلا إعداد — تثبيت بنقرة واحدة على ويندوز وماك.',
     'hc.cta':'نزّل HyperCode','hc.note':'v0.1.8 · تجربة مجانية',
@@ -1442,11 +1392,11 @@ const I18N={
     'models.eyebrow':'النماذج','models.h2':'نماذج AwareLiquid',
     'models.paper':'الأوراق: <a href="/research">الورقة التقنية MT-LNN (EN / 中文) →</a>',
     'models.lead':'كل إصدار موسوم بحالته: <strong>مباشر</strong> (يُقدَّم على هذا الموقع)، <strong>تحميل</strong> (أوزان منشورة)، أو <strong>تدريب</strong> (قيد التشغيل).',
-    'demo.eyebrow':'عرض مباشر','demo.h2':'جرّب النموذجين في متصفحك',
-    'demo.lead':'يشغّل نموذج <strong>M1</strong> الخاص بنا (TinyLlama-1.1B + محوّل MT-LNN مدرَّب). اختياريًا فعّل <strong>قاعدة المعرفة (RAG)</strong> لتأسيس الإجابة على قاعدة أوراق موثّقة، أو <strong>التفكير</strong> لتمريرة اتساق ذاتي أبطأ. اسأل بالإنجليزية أو الصينية.',
+    'demo.eyebrow':'فيلم النموذج','demo.h2':'تعرّف على نموذجنا في فيلم.',
+    'demo.lead':'مقدمة قصيرة لنماذجنا: سلسلة <strong>O</strong> الخالية من الانتباه بحالة محمولة ثابتة <strong>0.381 MB</strong> عند أي طول سياق، ومحرك <strong>M1</strong> المعرفي — مستوحى من الأحياء، يعمل على المعالج فقط، ومصمم للحافة.',
     'demo.fullpage':'افتح العرض الكامل →',
-    'demo.note':'عرض بمستوى بحثي — الجودة تجريبية. ',
-    'demo.notelink':'ماذا تتوقع →',
+    'demo.note':'نماذج بمستوى بحثي — اطّلع على النتائج والأوراق. ',
+    'demo.notelink':'اقرأ البحث →',
     'demo.clear':'مسح','demo.placeholder':'اسأل بالإنجليزية أو الصينية…',
     'future.eyebrow':'مستقبل الوكلاء المتعددين','future.h2':'ركيزة أصلية للوكلاء المعرفيين',
     'future.lead':'تتفوق المحولات في الاسترجاع الساكن. بُني AwareLiquid لأصعب من ذلك: وكلاء يشكلون ذكريات عرضية عبر الجلسات، ويتنسقون عبر بث مساحة عمل عالمية مشتركة، ويدمجون المعرفة باستمرار بلا نسيان كارثي.',
@@ -1457,7 +1407,8 @@ const I18N={
     'footer.research':'الأبحاث','footer.project':'المشروع','footer.legal':'قانوني',
     'footer.privacy':'سياسة الخصوصية','footer.terms':'شروط الاستخدام',
     'footer.bottom':'© 2026 AwareLiquid · عرض بحثي مفتوح','footer.entity':'深圳三体暗源科技有限公司 Shenzhen Sansi Dark Source Technology Co., Ltd 版权所有',
-    'footer.built':'مبني على','eco.label':'الحضانة والتسريع','eco.title':'ضمن برامج الحضانة والتسريع الرسمية','skip.demo':'انتقل إلى العرض',
+    'footer.built':'مبني على','eco.label':'الحضانة والتسريع','eco.title':'ضمن برامج الحضانة والتسريع الرسمية','skip.demo':'انتقل إلى فيلم النموذج',
+    'film.soundOn':'تشغيل الصوت','film.soundOff':'كتم الصوت',
     'rail.t1':'دليل الذاكرة الثابتة ممتد من 128 ألف إلى مليون رمز',
     'rail.t2':'صحة بطارية على خلايا NASA حقيقية',
     'rail.t3':'تشخيص جذري لانحراف تدريب خاص بـ fp16',
@@ -1500,7 +1451,7 @@ const I18N={
     'vs.u1':'RNN زمن مستمر + GWT + نوم + EWC','vs.u2':'48M – 128M، نموذج بحث مفتوح','vs.u3':'تحديث أوزان مباشر — يتعلم بلا نسيان','vs.u4':'يستهدف الذاكرة العرضية وإدراك الوكلاء والتكيف',
     'footer.arch':'البنية','footer.ewc':'نتائج EWC','footer.hebbian':'استئصال Hebbian',
     'footer.spatial':'الحوسبة المكانية','footer.paperpdf':'الورقة (PDF)',
-    'footer.about':'عن الشركة','footer.livedemo':'العرض المباشر',
+    'footer.about':'عن الشركة','footer.livedemo':'فيلم النموذج',
     'footer.modelapi':'واجهة النموذج','footer.health':'الصحة',
     'footer.privacy2':'الخصوصية','footer.terms2':'الشروط',
     'models.famEyebrow':'أبحاث','models.famH2':'مشاريع بحثية',
@@ -1508,11 +1459,11 @@ const I18N={
     'mc.0.series':'سلسلة M','mc.0.status':'● متاح مباشرة','mc.0.name':'M1-128M',
     'mc.0.desc':'هجين من الصفر — انتباه + نواة سائلة في كل طبقة. 50 ألف خطوة على WikiText-103، إكمال نصوص إنجليزية.',
     'mc.0.meta':'<span>128.6M معامل</span><span>12 طبقة · 832d</span><span>نافذة 512 رمز</span>',
-    'mc.0.cta1':'جرّب العرض →','mc.0.cta2':'نزّل الأوزان ↓','mc.0.note':'يُقدَّم بالمفكك الأصلي على هذا الموقع',
+    'mc.0.cta1':'شاهد فيلم النموذج →','mc.0.cta2':'نزّل الأوزان ↓','mc.0.note':'هجين من الصفر · نموذج بحثي',
     'mc.1.series':'سلسلة M','mc.1.status':'● متاح مباشرة','mc.1.name':'M1 · TinyLlama-1.1B + MT v2s',
     'mc.1.desc':'قاعدة TinyLlama-1.1B-Chat مجمّدة مع محولات نواة سائلة مدربة + LoRA. النموذج المحادثي — إنجليزي وصيني، مع ذاكرة وزن سريع بين الأدوار.',
     'mc.1.meta':'<span>قاعدة 1.1B + محول 2.3M</span><span>قادر على المحادثة</span><span>ثنائي اللغة</span>',
-    'mc.1.cta1':'جرّب العرض →','mc.1.cta2':'نزّل المحول ↓','mc.1.note':'نقطة فحص 24.8 ميجابايت · كرر العرض المباشر',
+    'mc.1.cta1':'شاهد فيلم النموذج →','mc.1.cta2':'نزّل المحول ↓','mc.1.note':'نقطة فحص 24.8 ميجابايت · المحول على HuggingFace',
     'mc.2.series':'سلسلة O','mc.2.status':'↓ تحميل','mc.2.name':'O1-48M',
     'mc.2.desc':'نموذج حافة من سلسلة O بلا انتباه، مدرَّب من الصفر. حالة محمولة ثابتة 0.381 ميجابايت مهما كان السياق — خط ذاكرة O(1). يعمل على المعالج.',
     'mc.2.meta':'<span>48M معامل</span><span>بلا انتباه</span><span>صديق للمعالج</span>',
@@ -1563,13 +1514,13 @@ const I18N={
     'biz.c4k':'المحرك','biz.c4t':'بحث مفتوح','biz.c4d':'معمارية MT-LNN — ODE زمني مستمر ومساحة عمل عالمية وذاكرة سائلة — مع استئصالات ووصفات ونتائج مفتوحة وقابلة للاستنساخ.','biz.c4m':'<span>كود مفتوح</span><span>قابل للاستنساخ</span><span>MIT</span>',
   },
   zh:{
-    'nav.demo':'演示','nav.models':'模型','nav.research':'研究','nav.about':'关于','nav.paper':'论文','nav.github':'GitHub',
-    'nav.try':'试用演示',
+    'nav.demo':'短片','nav.models':'模型','nav.research':'研究','nav.about':'关于','nav.paper':'论文','nav.github':'GitHub',
+    'nav.try':'观看短片',
     'hero.title':'端侧类脑模型，',
     'hero.accent':'轻量化',
     'hero.title2':'部署。',
     'hero.sub':'AwareLiquid 是一个受生物启发的认知 AI 框架。无注意力的 O 系列用固定大小的状态代替不断增长的 KV-cache——任意上下文长度下都保持恒定，纯 CPU 运行。为轻量边缘部署而设计，而非数据中心。',
-    'hero.cta1':'获取 HyperCode','hero.cta2':'在线体验',
+    'hero.cta1':'获取 HyperCode','hero.cta2':'观看模型短片',
     'hc.label':'产品','hc.h2':'HyperCode — 把活干完的 AI。',
     'hc.lead':'给它一条清晰指令，连续工作数小时，直到全部做完。内置 229 领域技能，覆盖金融、法律、学术与私募。免 VPN、免配置 —— Windows 与 macOS 一键安装。',
     'hc.cta':'下载 HyperCode','hc.note':'v0.1.8 · 免费试用',
@@ -1590,11 +1541,11 @@ const I18N={
     'models.eyebrow':'模型','models.h2':'AwareLiquid 模型',
     'models.paper':'论文：<a href="/research">MT-LNN 技术论文（EN / 中文）→</a>',
     'models.lead':'每个版本都标注状态：<strong>在线</strong>（本站提供）、<strong>可下载</strong>（权重已发布）、<strong>训练中</strong>（运行未完成）。',
-    'demo.eyebrow':'在线演示','demo.h2':'在浏览器中试用两款模型',
-    'demo.lead':'运行我们自己的 <strong>M1</strong>（TinyLlama-1.1B + 训练好的 MT-LNN 适配器）。可勾选<strong>知识库检索(RAG)</strong>用带出处的论文知识库支撑回答，或勾选<strong>自思考</strong>做更慢的自一致性校验。支持中英文提问。',
+    'demo.eyebrow':'模型短片','demo.h2':'认识我们的模型',
+    'demo.lead':'认识 AwareLiquid 自己的模型：无注意力的 <strong>O 系列</strong> 在任意上下文长度下保持 <strong>0.381 MB</strong> 恒定状态；<strong>M1</strong> 认知引擎基于 TinyLlama-1.1B + MT-LNN 适配器。生物启发、纯 CPU、面向端侧。',
     'demo.fullpage':'打开全屏演示 →',
-    'demo.note':'研究级演示——质量处于实验阶段。',
-    'demo.notelink':'了解预期效果 →',
+    'demo.note':'研究级模型——查看评测结果与论文。',
+    'demo.notelink':'阅读研究 →',
     'demo.clear':'清除','demo.placeholder':'用中文或英文提问…',
     'future.eyebrow':'多智能体认知未来','future.h2':'认知智能体的原生底层',
     'future.lead':'Transformer 擅长静态检索。AwareLiquid 为更难的问题而生：能够跨会话形成情节记忆、通过共享全局工作空间广播协调、并在不发生灾难性遗忘的情况下持续巩固知识的智能体。',
@@ -1608,7 +1559,8 @@ const I18N={
     'footer.entity':'深圳三体暗源科技有限公司 Shenzhen Sansi Dark Source Technology Co., Ltd 版权所有',
     'footer.built':'基于',
     'eco.label':'孵化与加速','eco.title':'入驻官方孵化器与加速计划',
-    'skip.demo':'跳转到演示',
+    'skip.demo':'跳转到模型短片',
+    'film.soundOn':'开启声音','film.soundOff':'关闭声音',
     'nav.industries':'行业',
     'rail.t1':'恒定内存证据从 128k 扩展到 1M tokens',
     'rail.t2':'真实 NASA 电池上的健康状态估计',
@@ -1671,18 +1623,18 @@ const I18N={
     'vs.u4':'瞄准情节记忆、智能体认知与适应',
     'footer.arch':'架构','footer.ewc':'EWC 结果','footer.hebbian':'Hebbian 消融',
     'footer.spatial':'空间计算','footer.paperpdf':'论文（PDF）',
-    'footer.about':'关于','footer.livedemo':'在线演示',
+    'footer.about':'关于','footer.livedemo':'模型短片',
     'footer.modelapi':'模型 API','footer.health':'健康检查',
     'models.famEyebrow':'研究','models.famH2':'研究项目',
     'models.famLead':'在服模型之外的原型与工具。每个仓库都提供代码与实测测试套件，MIT 许可。',
     'mc.0.series':'M 系列','mc.0.status':'● 在线运行','mc.0.name':'M1-128M',
     'mc.0.desc':'从零训练的混合模型——每层都是注意力 + 液态核心。WikiText-103 上 50K 步训练，支持英文文本续写。',
     'mc.0.meta':'<span>1.286 亿参数</span><span>12 层 · 832d</span><span>512 token 窗口</span>',
-    'mc.0.cta1':'试用演示 →','mc.0.cta2':'下载权重 ↓','mc.0.note':'本站原生解码器提供服务',
+    'mc.0.cta1':'观看模型短片 →','mc.0.cta2':'下载权重 ↓','mc.0.note':'从零训练混合模型 · 研究原型',
     'mc.1.series':'M 系列','mc.1.status':'● 在线运行','mc.1.name':'M1 · TinyLlama-1.1B + MT v2s',
     'mc.1.desc':'冻结的 TinyLlama-1.1B-Chat 底座 + 训练好的液态核心残差适配器与 LoRA。对话模型——中英双语，跨轮 fast-weight 记忆。',
     'mc.1.meta':'<span>1.1B 底座 + 2.3M 适配器</span><span>可对话</span><span>中英双语</span>',
-    'mc.1.cta1':'试用演示 →','mc.1.cta2':'下载适配器 ↓','mc.1.note':'24.8 MB checkpoint · 下载可复现本站演示',
+    'mc.1.cta1':'观看模型短片 →','mc.1.cta2':'下载适配器 ↓','mc.1.note':'24.8 MB checkpoint · 权重在 HuggingFace',
     'mc.2.series':'O 系列','mc.2.status':'↓ 可下载','mc.2.name':'O1-48M',
     'mc.2.desc':'从零训练的无注意力 O 系列边缘模型。恒定 0.381 MB 携带状态与上下文无关——O(1) 内存路线。CPU 可运行。',
     'mc.2.meta':'<span>4800 万参数</span><span>无注意力</span><span>CPU 友好</span>',
@@ -1794,7 +1746,6 @@ const I18N_MAP=[
   ['.footer-entity','footer.entity','text'],
   ['.skip-nav','skip.demo','text'],
   ['.nav-actions .btn-ghost','nav.research','text'],
-  ['#fullpageLink','demo.fullpage','text'],
   ['.arch-figure figcaption','arch.figcap','text'],
   ['.chart-fig figcaption','rh.chartcap','text'],
   ['.rh-table .table-note','rh.note','html'],
@@ -1862,12 +1813,6 @@ function applyPageLang(lang){
     set('.mc-note','mc.'+i+'.note',false);
   });
 
-  // demo section clear button and placeholder
-  const clrEl=document.getElementById('clearBtn');
-  if(clrEl){const svg=clrEl.querySelector('svg');clrEl.textContent=ti('demo.clear');if(svg)clrEl.prepend(svg);}
-  const inp=document.getElementById('input');
-  if(inp)inp.placeholder=ti('demo.placeholder');
-
   // demo note
   const demoNote=document.querySelector('.demo-note');
   if(demoNote)demoNote.innerHTML=ti('demo.note')+'<a href="/research">'+ti('demo.notelink')+'</a>';
@@ -1926,9 +1871,6 @@ function applyPageLang(lang){
     if(tds[1])tds[1].textContent=ti('rh.r'+(i+1)+'v');
   });
 
-  // demo model dropdown
-  document.querySelectorAll('#modelSel option').forEach((el,i)=>{el.textContent=ti('demo.opt'+(i+1));});
-
   // vs comparison cards: titles contain <br>; list items are plain text
   document.querySelectorAll('.vs-card .vs-title').forEach((el,i)=>{el.innerHTML=ti('vs.t'+(i+1));});
   document.querySelectorAll('.vs-card').forEach((card,ci)=>{
@@ -1973,12 +1915,7 @@ function applyPageLang(lang){
     if(h.querySelector('.section-lead'))h.querySelector('.section-lead').innerHTML=ti('models.famLead');
   }
 
-  // re-render demo welcome
-  const kind=typeof API_BASE!=='undefined'?(API_BASE==='/adapter'?'adapter':'scratch'):'adapter';
-  if(typeof renderWelcome==='function'){
-    const wEl=document.getElementById('welcome');
-    if(wEl&&wEl.style.display!=='none')renderWelcome(kind);
-  }
+  if(typeof window.__updateFilmSoundLabel==='function')window.__updateFilmSoundLabel();
 }
 
 const langBtn=document.getElementById('langBtn');
@@ -2008,299 +1945,12 @@ const statObs=new IntersectionObserver(entries=>{
 },{threshold:0.5});
 document.querySelectorAll('.stat-n').forEach(el=>statObs.observe(el));
 
-// ── chat demo ──
-const scroll=document.getElementById('scroll'),
-      thread=document.getElementById('thread'),
-      welcome=document.getElementById('welcome'),
-      input=document.getElementById('input'),
-      sendBtn=document.getElementById('send'),
-      live=document.getElementById('live'),
-      statusText=document.getElementById('statusText'),
-      clearBtn=document.getElementById('clearBtn');
-
-const TEMP=0.8,MAXTOK=48,TOPP=0.9;let THINKING=false,RAG=false;const thinkEl=document.getElementById('think');if(thinkEl)thinkEl.addEventListener('change',()=>{THINKING=thinkEl.checked;});const ragEl=document.getElementById('rag');if(ragEl)ragEl.addEventListener('change',()=>{RAG=ragEl.checked;});
-let generating=false,abortCtl=null,modelReady=false;
-
-function refresh(){
-  input.style.height='auto';
-  input.style.height=Math.min(input.scrollHeight,120)+'px';
-  sendBtn.disabled=generating?false:input.value.trim()==='';
-}
-input.addEventListener('input',refresh);
-
-const modelSel=document.getElementById('modelSel');
-
-const CONTENT={
-  adapter:{
-    en:{lead:'<strong>AwareLiquid M1</strong> — trained liquid-core residual adapters on a frozen <strong>TinyLlama-1.1B-Chat</strong> base. The large, cognitive model. Episodic memory is active: it remembers what you tell it across turns. Ask anything in English or Chinese.',
-      examples:[['What is catastrophic forgetting, and how does EWC solve it?','Research Q&A'],['How is AwareLiquid M1 different from Liquid AI?','Concept'],['My name is Alex and I\'m researching continual learning.','Memory demo'],['Write a short poem about neural networks that never forget.','Creative']]},
-    zh:{lead:'<strong>AwareLiquid M1</strong> — 在冻结的 <strong>TinyLlama-1.1B-Chat</strong> 基础上插入已训练的液态核心残差适配器。大模型、认知向。情节记忆已激活：模型会记住你在对话中告诉它的内容。支持中英文提问。',
-      examples:[['什么是灾难性遗忘？EWC 是如何解决的？','研究问答'],['AwareLiquid M1 和 Liquid AI 有什么区别？','概念解析'],['我叫小明，正在研究持续学习。','记忆演示'],['写一首关于永不遗忘的神经网络的短诗。','创意写作']]},
-  },
-  scratch:{
-    en:{lead:'<strong>AwareLiquid M1-128M</strong> — 128M parameters trained from scratch, no base model. A hybrid backbone: attention + liquid core in every layer. It <strong>continues English text</strong> — a raw research prototype, not a chat assistant. Give it a story opening:',
-      examples:[['Once upon a time, there was a little cat named Lily.','Continue story'],['The sun was shining and Tom wanted to play outside.','Continue story'],['One day, a girl found a big red box under the tree.','Continue story'],['There was a happy dog who liked to run very fast.','Continue story']]},
-    zh:{lead:'<strong>AwareLiquid M1-128M</strong> — 从零训练的 1.28 亿参数模型，无基座。混合骨干：每层同时含注意力与液态核心。<strong>英文文本续写</strong>——研究原型，非对话助手。请给出故事开头：',
-      examples:[['Once upon a time, there was a little cat named Lily.','续写故事'],['The sun was shining and Tom wanted to play outside.','续写故事'],['One day, a girl found a big red box under the tree.','续写故事'],['There was a happy dog who liked to run very fast.','续写故事']]},
-  },
-};
-
-// Deferred initial language application — runs after CONTENT and renderWelcome
-// exist (avoids the TDZ crash the eager call caused).
+// Deferred initial language application (after applyPageLang is defined).
 if (_langInitPending){
   const l=(function(){const s=localStorage.getItem('lang');if(s)return s;const n=(navigator.language||'en').toLowerCase();if(n.indexOf('ar')===0)return'ar';if(n.indexOf('zh')===0)return'zh';return'en';})();
   if(l!=='en'){applyPageLang(l);}
   _langInitPending=false;
 }
-
-function renderWelcome(kind){
-  const src=CONTENT[kind]||CONTENT.scratch;
-  const lang=(typeof PAGE_LANG!=='undefined'&&PAGE_LANG)||'en';
-  const c=src[lang]||src.en;
-  document.getElementById('welcomeLead').innerHTML=c.lead;
-  const box=document.getElementById('examples');
-  box.innerHTML=c.examples.map(([p,t])=>{
-    const safe=p.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-    const short=p.length>44?p.slice(0,44)+'…':p;
-    return `<div class="example" data-p="${safe}"><div class="t">${t}</div><div class="s">${short}</div></div>`;
-  }).join('');
-  box.querySelectorAll('.example').forEach(el=>{
-    el.onclick=()=>{input.value=el.dataset.p;refresh();input.focus();send();};
-  });
-}
-
-function applyModel(m,kind){
-  modelReady=true;
-  live.className='live ok';
-  const name=(m.base_model||'').split('/').pop()||'MT-LNN';
-  const size=m.n_params>=1e9?`${(m.n_params/1e9).toFixed(1)}B`:`${(m.n_params/1e6).toFixed(0)}M`;
-  let tag='';
-  if(m.adapter_loaded) tag=' · M1';
-  else if(m.is_baseline) tag=' · O1';
-  statusText.textContent=`${name} · ${size} · ${m.device}${tag}`;
-  renderWelcome(kind);
-}
-
-async function probe(base,timeoutMs=8000){
-  try{
-    const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),timeoutMs);
-    const r=await fetch(`${base}/v1/model`,{cache:'no-store',signal:ctl.signal});
-    clearTimeout(t);
-    if(!r.ok)return null;return await r.json();
-  }catch(e){return null;}
-}
-// Probe /v1/model with a SHORT budget. The self-hosted server (serve/server.py)
-// is always warm, so there is no scale-to-zero cold start to wait out — if the
-// endpoint does not answer in a few seconds it is genuinely offline, and we
-// fail fast to a clean state instead of hanging on a fake "waking" message for
-// minutes (the old Modal-oriented 80s×2 poll produced exactly that when the
-// backend was down: a 160s "Waking GPU…" that never resolved).
-async function ensureWarm(base,onState){
-  const deadline=Date.now()+9000;let announced=false;
-  while(Date.now()<deadline){
-    const m=await probe(base);
-    if(m)return m;
-    if(!announced){announced=true;if(onState)onState('connecting');}
-    await new Promise(r=>setTimeout(r,1500));
-  }
-  return null;
-}
-async function selectModel(base){
-  modelReady=false;
-  live.className='live';statusText.textContent='Connecting…';
-  const m=await ensureWarm(base,state=>{
-    if(state==='connecting'){live.className='live warm';statusText.textContent='Connecting to model…';}
-  });
-  if(m){API_BASE=base;modelSel.value=base;applyModel(m,base==='/adapter'?'adapter':'scratch');return true;}
-  return false;
-}
-function showOffline(){
-  live.className='live err';statusText.textContent='Demo offline';
-  renderWelcome('scratch');
-  const welcome=document.getElementById('welcome');
-  // Honest offline copy: the page and its data still work; only the interactive
-  // model backend is down. No perpetual spinner, no fake "waking".
-  const note=document.createElement('div');note.className='offline-note';
-  note.style.cssText='margin-top:10px;color:var(--muted);font-size:13px;line-height:1.5;text-align:center';
-  note.innerHTML='The interactive model backend is not reachable right now. '
-    +'Everything else on the site — the benchmarks, the paper, the results — is live. '
-    +'The demo runs on a self-hosted inference server; if you are the operator, start '
-    +'<code>serve/server.py</code> and retry.';
-  const retryWrap=document.createElement('div');retryWrap.className='retry-wrap';
-  const rb=document.createElement('button');rb.className='retry-btn';
-  rb.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 .49-3.61"/></svg> Retry connection';
-  rb.onclick=()=>{note.remove();retryWrap.remove();autoSelect();};
-  retryWrap.appendChild(rb);welcome.appendChild(note);welcome.appendChild(retryWrap);
-}
-async function autoSelect(){
-  // Prefer our own M1 (TinyLlama-1.1B + MT v2s adapter) at /adapter; fall back
-  // to the native 128M /v1 model if the adapter service is down.
-  if(await selectModel('/adapter'))return;
-  if(await selectModel(''))return;
-  showOffline();
-}
-// Cross-section model picker: the lineup cards call this to jump straight to
-// the demo with a specific model preselected (default = the native 128M).
-async function setDemoModel(base){
-  document.getElementById('demo').scrollIntoView({behavior:'smooth'});
-  await selectModel(base);
-}
-autoSelect();
-modelSel.addEventListener('change',()=>{selectModel(modelSel.value);});
-
-function startThread(){
-  if(welcome.style.display!=='none'){
-    welcome.style.display='none';thread.style.display='flex';
-    clearBtn.classList.add('visible');
-  }
-}
-
-// ── clear chat ──
-clearBtn.addEventListener('click',()=>{
-  thread.innerHTML='';
-  thread.style.display='none';
-  welcome.style.display='';
-  clearBtn.classList.remove('visible');
-  input.value='';refresh();
-});
-
-function addUser(text){
-  startThread();
-  const t=document.createElement('div');t.className='turn user';
-  const b=document.createElement('div');b.className='bubble';b.textContent=text;
-  t.appendChild(b);thread.appendChild(t);scroll.scrollTop=scroll.scrollHeight;
-}
-function addAssistant(){
-  const t=document.createElement('div');t.className='turn assistant';
-  const who=document.createElement('div');who.className='who';
-  // copy button (enabled after generation)
-  const cpBtn=document.createElement('button');cpBtn.className='copy-btn';cpBtn.disabled=true;cpBtn.setAttribute('aria-label','Copy reply');
-  cpBtn.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-  who.innerHTML='<span class="av"><i></i></span> AwareLiquid';
-  who.appendChild(cpBtn);
-  const b=document.createElement('div');b.className='bubble empty';
-  t.appendChild(who);t.appendChild(b);thread.appendChild(t);
-  scroll.scrollTop=scroll.scrollHeight;
-  // wire copy after generation via returned refs
-  b._copyBtn=cpBtn;
-  return b;
-}
-function setSendIcon(stop){
-  if(stop){sendBtn.classList.add('stop');sendBtn.innerHTML='<span class="sq"></span>';}
-  else{sendBtn.classList.remove('stop');sendBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M12 5l-6 6M12 5l6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
-}
-
-async function send(){
-  if(generating){if(abortCtl)abortCtl.abort();return;}
-  const prompt=input.value.trim();if(!prompt)return;
-  addUser(prompt);input.value='';refresh();
-  const bot=addAssistant();
-  generating=true;setSendIcon(true);sendBtn.disabled=false;
-  abortCtl=null;
-  const t0=performance.now();let ntok=0,acc='',errored=false,srcs=[];
-  try{
-    // Cold-start guard: if the GPU container was scaled to zero, warm it up
-    // first (with a friendly notice) so we never stream into a cold box and
-    // show a bogus "[no output]".
-    if(!modelReady){
-      bot.classList.remove('empty');bot.classList.add('warming');
-      bot.textContent='Connecting to the model server…';
-      const m=await ensureWarm(API_BASE,state=>{
-        if(state==='connecting'){live.className='live warm';statusText.textContent='Connecting to model…';}
-      });
-      bot.classList.remove('warming');
-      if(!m){errored=true;bot.textContent='[Model backend offline — please retry in a moment]';return;}
-      applyModel(m,API_BASE==='/adapter'?'adapter':'scratch');
-      bot.classList.add('empty');bot.textContent='';
-    }
-    // Stream, with one automatic retry if the first attempt yields zero tokens
-    // (the cold-start race: the container finished booting mid-request).
-    for(let attempt=0;attempt<2&&!acc;attempt++){
-      if(attempt>0){
-        bot.classList.remove('empty','md');bot.classList.add('warming');
-        bot.textContent='Warming up… retrying.';
-        await ensureWarm(API_BASE);
-        bot.classList.remove('warming');bot.classList.add('empty');bot.textContent='';ntok=0;
-      }
-      abortCtl=new AbortController();
-      const res=await fetch(`${API_BASE}/v1/completions/stream`,{
-        method:'POST',headers:{'Content-Type':'application/json'},signal:abortCtl.signal,
-        body:JSON.stringify({prompt,max_new_tokens:THINKING?24:MAXTOK,temperature:TEMP,do_sample:true,top_p:TOPP,stop_at_eos:true,think:THINKING,use_awareness:RAG})
-      });
-      if(!res.ok){errored=true;bot.classList.remove('empty');bot.textContent='[error '+res.status+'] '+await res.text();return;}
-      const reader=res.body.getReader(),dec=new TextDecoder();let buf='';
-      while(true){
-        const{value,done}=await reader.read();if(done)break;
-        buf+=dec.decode(value,{stream:true});let idx;
-        while((idx=buf.indexOf('\n\n'))>=0){
-          const line=buf.slice(0,idx).trim();buf=buf.slice(idx+2);
-          if(!line.startsWith('data:'))continue;
-          const payload=line.slice(5).trim();
-          if(payload==='[DONE]')continue;
-          try{
-            const ev=JSON.parse(payload);
-            if(ev.awareness_sources&&ev.awareness_sources.length)srcs=ev.awareness_sources;
-            if(ev.text!=null){
-              acc+=ev.text;ntok++;
-              bot.classList.remove('empty');bot.classList.add('md');
-              bot.innerHTML=typeof marked!=='undefined'?marked.parse(acc):acc.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-              if(scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<120)scroll.scrollTop=scroll.scrollHeight;
-            }
-          }catch(e){}
-        }
-      }
-    }
-  }catch(e){
-    if(e.name!=='AbortError'){errored=true;bot.classList.remove('empty','warming');bot.textContent=acc+' [connection lost]';}
-  }finally{
-    bot.classList.remove('empty','warming');
-    // Only claim "[no output]" when the stream genuinely produced nothing AND
-    // no error message was written — otherwise this would overwrite the only
-    // diagnostic the user gets (return still runs finally).
-    if(!acc&&!errored){bot.classList.remove('md');bot.textContent='[no output]';}
-    const dt=(performance.now()-t0)/1000;
-    const meta=document.createElement('div');meta.className='meta';
-    meta.textContent=`${ntok} tokens · ${dt.toFixed(1)}s · ${(ntok/dt||0).toFixed(1)} tok/s`;
-    bot.parentElement.appendChild(meta);
-    // Sourced evidence block (Science Q&A): show the knowledge-base papers the
-    // answer was grounded on (title + DOI + citation count when present).
-    if(srcs.length){
-      const sb=document.createElement('div');sb.className='srcs';
-      const hd=document.createElement('div');hd.className='srcs-hd';
-      hd.textContent='Sources (awareness.market)';
-      sb.appendChild(hd);
-      srcs.slice(0,4).forEach(s=>{
-        const el=document.createElement('div');el.className='src';
-        const t=document.createElement('div');t.className='src-t';
-        t.textContent=s.title||'';
-        const m=document.createElement('div');m.className='src-m';
-        m.textContent=(s.ref?'DOI '+s.ref:'')+(s.citation_count?' · '+s.citation_count+' citations':'');
-        el.appendChild(t);el.appendChild(m);sb.appendChild(el);
-      });
-      bot.parentElement.appendChild(sb);
-    }
-    // enable copy button
-    if(bot._copyBtn&&acc){
-      const cpBtn=bot._copyBtn;cpBtn.disabled=false;
-      cpBtn.onclick=()=>{
-        navigator.clipboard.writeText(acc).then(()=>{
-          cpBtn.classList.add('copied');
-          cpBtn.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>';
-          setTimeout(()=>{
-            cpBtn.classList.remove('copied');
-            cpBtn.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-          },2000);
-        }).catch(()=>{});
-      };
-    }
-    generating=false;setSendIcon(false);refresh();abortCtl=null;
-    scroll.scrollTop=scroll.scrollHeight;
-  }
-}
-
-sendBtn.onclick=send;
-input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
-refresh();
 </script>
 
 <!-- ── Partner referral capture ── -->
@@ -2321,26 +1971,21 @@ refresh();
 })();
 </script>
 <script>
-window.addEventListener('load',function(){
-  try{
-    var thread=document.getElementById('thread');
-    if(!thread) return;
-    var samples=[
-      ["Explain in one sentence why edge AI is useful.","Edge AI is useful because it allows for the processing of data in real-time, reducing latency and increasing efficiency."],
-      ["Write a short friendly greeting for a new user.","Hello there! Welcome to AwareLiquid."]
-    ];
-    var esc=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
-    thread.innerHTML=samples.map(function(p){
-      return '<div class="turn user"><div class="bubble">'+esc(p[0])+'</div></div>'+
-             '<div class="turn assistant"><div class="who"><span class="av"><i></i></span> AwareLiquid</div><div class="bubble md"><p>'+esc(p[1])+'</p></div></div>';
-    }).join('');
-    thread.style.display='flex';
-    var w=document.getElementById('welcome'); if(w)w.style.display='none';
-    var bar=document.querySelector('.demo-bar'); if(bar)bar.style.display='none';
-    var comp=document.querySelector('.demo-composer'); if(comp)comp.style.display='none';
-    document.querySelectorAll('.think-row').forEach(function(t){t.style.display='none';});
-  }catch(e){}
-});
+(function(){
+  var v=document.getElementById('modelFilm'),b=document.getElementById('filmSound');
+  if(!v||!b)return;
+  function label(){
+    b.textContent=(typeof ti==='function')?ti(v.muted?'film.soundOn':'film.soundOff'):(v.muted?'Sound on':'Sound off');
+    b.setAttribute('aria-pressed',v.muted?'false':'true');
+  }
+  b.addEventListener('click',function(){
+    v.muted=!v.muted;
+    if(!v.muted){v.volume=0.9;v.play().catch(function(){});}
+    label();
+  });
+  window.__updateFilmSoundLabel=label;
+  label();
+})();
 </script>
 </body>
 </html>

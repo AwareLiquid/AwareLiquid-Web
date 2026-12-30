@@ -296,7 +296,7 @@ a.text-link:hover{text-decoration-color:var(--fg)}
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
       <a href="/hypercode" data-i18n="nav.hc2">HyperCode</a>
-      <a href="/#demo" data-i18n="nav.demo">Demo</a>
+      <a href="/#demo" data-i18n="nav.demo">Film</a>
       <a href="/#models" data-i18n="nav.models">Models</a>
       <a href="/cleaning" data-i18n="nav.cleaning">Data Cleaning</a>
       <a href="/research" data-i18n="nav.research">Research</a>
@@ -309,7 +309,7 @@ a.text-link:hover{text-decoration-color:var(--fg)}
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </button>
-      <a class="btn btn-ghost" href="/#demo" data-i18n="nav.try">Try Demo</a>
+      <a class="btn btn-ghost" href="/#demo" data-i18n="nav.try">Watch Film</a>
       <a class="btn btn-primary" href="/research" data-i18n="nav.read">Read Research</a>
     </div>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
@@ -346,7 +346,7 @@ a.text-link:hover{text-decoration-color:var(--fg)}
       </div>
 
       <h2 data-i18n="c2.h">Research Focus</h2>
-      <p>AwareLiquid does <strong>not</strong> claim to match frontier models on general dialogue, reasoning, or benchmark scores. The live demo has two distinct models: <strong>M1</strong> (the large, cognitive model — a liquid-core adapter, a fraction of a percent of the weights) on a <strong>frozen TinyLlama-1.1B-Chat</strong> base for bilingual Q&amp;A — general language ability comes from the base, GWT + continual-learning mechanisms from the adapter — and <strong>O1</strong> (the small, edge model), a 48M from-scratch model with no base, the native architecture for hardware / always-on inference. Both are research artifacts, not general assistants. The project competes on a different axis:</p>
+      <p>AwareLiquid does <strong>not</strong> claim to match frontier models on general dialogue, reasoning, or benchmark scores. The model line-up has two distinct models: <strong>M1</strong> (the large, cognitive model — a liquid-core adapter, a fraction of a percent of the weights) on a <strong>frozen TinyLlama-1.1B-Chat</strong> base for bilingual Q&amp;A — general language ability comes from the base, GWT + continual-learning mechanisms from the adapter — and <strong>O1</strong> (the small, edge model), a 48M from-scratch model with no base, the native architecture for hardware / always-on inference. Both are research artifacts, not general assistants. The project competes on a different axis:</p>
       <ul>
         <li><strong>Frontier LLMs</strong>: weights frozen after training; adapt via context or retrieval; the underlying model no longer learns.</li>
         <li data-i18n="ab.li1"><strong>AwareLiquid research</strong>: explore weight-level <strong>continual learning and anti-forgetting</strong> mechanisms — elastic weight consolidation (EWC), Hebbian plasticity, memory reconsolidation.</li>
@@ -355,7 +355,7 @@ a.text-link:hover{text-decoration-color:var(--fg)}
 
       <h2 data-i18n="c3.h">Current Status (Honest)</h2>
       <ul>
-        <li data-i18n="ab.li2"><span class="tag built">Built</span> MT-LNN architecture, all liquid core modules, native inference server — this site's demo runs on it.</li>
+        <li data-i18n="ab.li2"><span class="tag built">Built</span> MT-LNN architecture, all liquid core modules, native inference server — open code and open weights.</li>
         <li data-i18n="ab.li3"><span class="tag built">Built</span> Continual learning experiment framework + EWC consolidation mechanism, fully reproducible.</li>
         <li data-i18n="ab.li4"><span class="tag built">Built</span> Hebbian plasticity ablation suite — initial results show the term is currently inert at tested scales.</li>
         <li data-i18n="ab.li5"><span class="tag built">Built</span> Spatial computing modules (causal steering, associative memory, grid-cell scaffolding).</li>
@@ -448,7 +448,7 @@ a.text-link:hover{text-decoration-color:var(--fg)}
           <li><a href="https://github.com/AwareLiquid/M1" target="_blank" rel="noopener noreferrer" data-i18n="sb2.l1">GitHub Repository</a></li>
           <li><a href="https://github.com/AwareLiquid/M1/blob/main/mt_lnn_v2_reliable_long_pretraining_arxiv.pdf" target="_blank" rel="noopener noreferrer" data-i18n="sb2.l2">Technical Paper (PDF)</a></li>
           <li><a href="/research" data-i18n="sb2.l3">Research &amp; Results</a></li>
-          <li><a href="/#demo" data-i18n="sb2.l4">Live Demo</a></li>
+          <li><a href="/#demo" data-i18n="sb2.l4">Model Film</a></li>
           <li><a href="/v1/model" target="_blank" data-i18n="sb2.l5">Model API</a></li>
           <li><a href="/health" target="_blank" data-i18n="sb2.l6">Health Status</a></li>
         </ul>
@@ -584,7 +584,7 @@ a.text-link:hover{text-decoration-color:var(--fg)}
     <nav class="footer-col" aria-label="Project navigation">
       <h4>Project</h4>
       <a href="/about" aria-current="page">About</a>
-      <a href="/#demo">Live Demo</a>
+      <a href="/#demo">Model Film</a>
       <a href="https://github.com/AwareLiquid/M1" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://discord.gg/BMjkCKeqnJ" target="_blank" rel="noopener noreferrer">Discord</a>
     </nav>
@@ -641,12 +641,12 @@ themeBtn.addEventListener('click',()=>{const n=isDark()?'light':'dark';document.
 // ── lang toggle (real i18n: surface content; deep prose stays English) ──
 var I18N = {
   en: {
-    "nav.hc2":"HyperCode","nav.demo":"Demo","nav.models":"Models","nav.cleaning":"Data Cleaning","nav.research":"Research","nav.about":"About","nav.paper":"Paper","nav.gh":"GitHub","nav.try":"Try Demo","nav.read":"Read Research",
+    "nav.hc2":"HyperCode","nav.demo":"Film","nav.models":"Models","nav.cleaning":"Data Cleaning","nav.research":"Research","nav.about":"About","nav.paper":"Paper","nav.gh":"GitHub","nav.try":"Watch Film","nav.read":"Read Research",
     "hero.eyebrow":"About","hero.h1":"About AwareLiquid",
     "hero.lead":"A bio-inspired cognitive AI framework — M-Series for slow, GWT-driven thinking; O-Series for fast, liquid-ODE edge inference. Open research exploring whether neural networks can learn continuously without forgetting.",
     "c1.h":"What This Is","c2.h":"Research Focus","c3.h":"Current Status (Honest)","c4.h":"Intellectual Lineage","c5.h":"Open Science Commitment","c6.h":"Author &amp; Contact",
     "sb1.h":"Project Facts","sb1.r1":"Status","sb1.v1":"Open research prototype","sb1.r2":"M-Series","sb1.v2":"M1 · GWT + Sleep · Slow Thinking","sb1.r3":"O-Series","sb1.v3":"O1 · Liquid ODE · Fast Thinking","sb1.r4":"Model sizes","sb1.v4":"48M – 60.7M params","sb1.r5":"Key result","sb1.v5":"O(1) memory — 8063× smaller @1M tokens","sb1.r6":"License","sb1.v6":"Open (see GitHub)","sb1.r7":"Paper","sb1.v7":"arXiv preprint (PDF)",
-    "sb2.h":"Links","sb2.l1":"GitHub Repository","sb2.l2":"Technical Paper (PDF)","sb2.l3":"Research &amp; Results","sb2.l4":"Live Demo","sb2.l5":"Model API","sb2.l6":"Health Status",
+    "sb2.h":"Links","sb2.l1":"GitHub Repository","sb2.l2":"Technical Paper (PDF)","sb2.l3":"Research &amp; Results","sb2.l4":"Model Film","sb2.l5":"Model API","sb2.l6":"Health Status",
     "sb3.h":"vs. Liquid AI (LFM)","sb3.r1":"Common base","sb3.v1":"MIT LNN lineage","sb3.r2":"Their focus","sb3.v2":"Efficiency at scale","sb3.r3":"Our focus","sb3.v3":"Continual learning","sb3.r4":"Weight regime","sb3.v4":"Frozen vs. online update","sb3.r5":"Relationship","sb3.v5":"Orthogonal, not competing",
     "cc1.t":"Brand Assets","cc1.d":"Logo downloads — SVG · PNG · ZIP","cc2.t":"Email","cc3.t":"GitHub","cc3.d":"AwareLiquid/M1","cc4.t":"Technical Paper","cc4.d":"ArXiv preprint (PDF)","cc5.t":"Issues &amp; Feedback","cc5.d":"GitHub Issues","cc6.t":"Discussions","cc6.d":"GitHub Discussions",
     "vs.h2":"Positioning vs. Liquid AI","vs.lead":"Same academic family. Entirely different research objectives.",
@@ -655,7 +655,7 @@ var I18N = {
     "ba.h2":"Brand Assets","ba.lead":"For partners, press and co-marketing. Black and white, logomark and full wordmark, SVG and PNG — free to download.","ba.dl":"Download all (ZIP) ↓",
     "ba.u.h2":"Usage guidelines","ba.u1":"Do not stretch, rotate or recolor the logo beyond the black/white variants provided.","ba.u2":"Keep clear space around the logo equal to the height of the mark.","ba.u3":"Use black on light backgrounds, white on dark backgrounds.","ba.u4":"Do not use the AwareLiquid logo in a way that implies endorsement without written permission.","ba.u5":"For questions or special requests, contact anmuning@awareliquid.ai.",
     "ab.li1":"<strong>AwareLiquid research</strong>: explore weight-level <strong>continual learning and anti-forgetting</strong> mechanisms — elastic weight consolidation (EWC), Hebbian plasticity, memory reconsolidation.",
-    "ab.li2":"<span class=\"tag built\">Built</span> MT-LNN architecture, all liquid core modules, native inference server — this site's demo runs on it.",
+    "ab.li2":"<span class=\"tag built\">Built</span> MT-LNN architecture, all liquid core modules, native inference server — open code and open weights.",
     "ab.li3":"<span class=\"tag built\">Built</span> Continual learning experiment framework + EWC consolidation mechanism, fully reproducible.",
     "ab.li4":"<span class=\"tag built\">Built</span> Hebbian plasticity ablation suite — initial results show the term is currently inert at tested scales.",
     "ab.li5":"<span class=\"tag built\">Built</span> Spatial computing modules (causal steering, associative memory, grid-cell scaffolding).",
@@ -671,12 +671,12 @@ var I18N = {
 
   },
   zh: {
-    "nav.hc2":"HyperCode","nav.demo":"演示","nav.models":"模型","nav.cleaning":"数据清洗","nav.research":"研究","nav.about":"关于","nav.paper":"论文","nav.gh":"GitHub","nav.try":"体验演示","nav.read":"阅读研究",
+    "nav.hc2":"HyperCode","nav.demo":"短片","nav.models":"模型","nav.cleaning":"数据清洗","nav.research":"研究","nav.about":"关于","nav.paper":"论文","nav.gh":"GitHub","nav.try":"观看短片","nav.read":"阅读研究",
     "hero.eyebrow":"关于","hero.h1":"关于 AwareLiquid",
     "hero.lead":"一个受生物启发的认知 AI 框架 —— M 系列负责 GWT 驱动的慢思考;O 系列负责液态 ODE 边缘快推理。开放研究课题:神经网络能否持续学习而不遗忘。",
     "c1.h":"这是什么","c2.h":"研究焦点","c3.h":"当前状态(诚实版)","c4.h":"学术渊源","c5.h":"开放科学承诺","c6.h":"作者与联系",
     "sb1.h":"项目事实","sb1.r1":"状态","sb1.v1":"开放研究原型","sb1.r2":"M 系列","sb1.v2":"M1 · GWT + Sleep · 慢思考","sb1.r3":"O 系列","sb1.v3":"O1 · 液态 ODE · 快思考","sb1.r4":"模型规模","sb1.v4":"48M – 60.7M 参数","sb1.r5":"关键结果","sb1.v5":"O(1) 内存 —— 1M tokens 时小 8063×","sb1.r6":"许可证","sb1.v6":"开放(见 GitHub)","sb1.r7":"论文","sb1.v7":"arXiv 预印本 (PDF)",
-    "sb2.h":"链接","sb2.l1":"GitHub 仓库","sb2.l2":"技术论文 (PDF)","sb2.l3":"研究与结果","sb2.l4":"在线演示","sb2.l5":"模型 API","sb2.l6":"健康状态",
+    "sb2.h":"链接","sb2.l1":"GitHub 仓库","sb2.l2":"技术论文 (PDF)","sb2.l3":"研究与结果","sb2.l4":"模型短片","sb2.l5":"模型 API","sb2.l6":"健康状态",
     "sb3.h":"对比 Liquid AI (LFM)","sb3.r1":"共同基础","sb3.v1":"MIT LNN 谱系","sb3.r2":"他们的焦点","sb3.v2":"规模化效率","sb3.r3":"我们的焦点","sb3.v3":"持续学习","sb3.r4":"权重模式","sb3.v4":"冻结 vs 在线更新","sb3.r5":"关系","sb3.v5":"正交,不竞争",
     "cc1.t":"品牌资产","cc1.d":"Logo 下载 — SVG · PNG · ZIP","cc2.t":"邮箱","cc3.t":"GitHub","cc3.d":"AwareLiquid/M1","cc4.t":"技术论文","cc4.d":"ArXiv 预印本 (PDF)","cc5.t":"问题与反馈","cc5.d":"GitHub Issues","cc6.t":"讨论","cc6.d":"GitHub Discussions",
     "vs.h2":"定位对比 Liquid AI","vs.lead":"同一学术家族,完全不同的研究目标。",
@@ -701,12 +701,12 @@ var I18N = {
 
   },
   ar: {
-    "nav.hc2":"HyperCode","nav.demo":"العرض","nav.models":"النماذج","nav.cleaning":"تنظيف البيانات","nav.research":"الأبحاث","nav.about":"عن الشركة","nav.paper":"الورقة","nav.gh":"GitHub","nav.try":"جرّب العرض","nav.read":"اقرأ الأبحاث",
+    "nav.hc2":"HyperCode","nav.demo":"الفيلم","nav.models":"النماذج","nav.cleaning":"تنظيف البيانات","nav.research":"الأبحاث","nav.about":"عن الشركة","nav.paper":"الورقة","nav.gh":"GitHub","nav.try":"شاهد الفيلم","nav.read":"اقرأ الأبحاث",
     "hero.eyebrow":"عن الشركة","hero.h1":"عن AwareLiquid",
     "hero.lead":"إطار ذكاء اصطناعي معرفي مستوحى من الأحياء —— سلسلة M للتفكير البطيء الموجّه بمساحة العمل العالمية؛ وسلسلة O للاستدلال الحافّي السريع بمعادلات سائلة. بحث مفتوح حول قدرة الشبكات العصبية على التعلم المستمر بلا نسيان.",
     "c1.h":"ما هذا","c2.h":"محور البحث","c3.h":"الحالة الراهنة (بصدق)","c4.h":"النسب الفكري","c5.h":"التزام العلم المفتوح","c6.h":"المؤلف والتواصل",
     "sb1.h":"حقائق المشروع","sb1.r1":"الحالة","sb1.v1":"نموذج بحثي مفتوح","sb1.r2":"سلسلة M","sb1.v2":"M1 · GWT + نوم · تفكير بطيء","sb1.r3":"سلسلة O","sb1.v3":"O1 · ODE سائلة · تفكير سريع","sb1.r4":"أحجام النماذج","sb1.v4":"48M – 60.7M معامل","sb1.r5":"النتيجة الأساسية","sb1.v5":"ذاكرة O(1) —— أصغر بـ 8063× عند مليون رمز","sb1.r6":"الترخيص","sb1.v6":"مفتوح (انظر GitHub)","sb1.r7":"الورقة","sb1.v7":"نسخة arXiv الأولية (PDF)",
-    "sb2.h":"روابط","sb2.l1":"مستودع GitHub","sb2.l2":"الورقة التقنية (PDF)","sb2.l3":"الأبحاث والنتائج","sb2.l4":"العرض المباشر","sb2.l5":"واجهة النموذج","sb2.l6":"حالة النظام",
+    "sb2.h":"روابط","sb2.l1":"مستودع GitHub","sb2.l2":"الورقة التقنية (PDF)","sb2.l3":"الأبحاث والنتائج","sb2.l4":"فيلم النموذج","sb2.l5":"واجهة النموذج","sb2.l6":"حالة النظام",
     "sb3.h":"مقارنة بـ Liquid AI (LFM)","sb3.r1":"الأساس المشترك","sb3.v1":"نسب LNN من MIT","sb3.r2":"محورهم","sb3.v2":"الكفاءة على نطاق واسع","sb3.r3":"محورنا","sb3.v3":"التعلم المستمر","sb3.r4":"نظام الأوزان","sb3.v4":"مجمّد مقابل تحديث مباشر","sb3.r5":"العلاقة","sb3.v5":"متعامدان، لا منافسة",
     "cc1.t":"أصول العلامة","cc1.d":"تنزيل الشعارات — SVG · PNG · ZIP","cc2.t":"البريد","cc3.t":"GitHub","cc3.d":"AwareLiquid/M1","cc4.t":"الورقة التقنية","cc4.d":"نسخة arXiv الأولية (PDF)","cc5.t":"المشاكل والملاحظات","cc5.d":"قضايا GitHub","cc6.t":"النقاشات","cc6.d":"نقاشات GitHub",
     "vs.h2":"الموقع مقابل Liquid AI","vs.lead":"نفس العائلة الأكاديمية، أهداف بحثية مختلفة كلياً.",

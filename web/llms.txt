@@ -23,7 +23,7 @@
 - [HyperCode vs GitHub Copilot](https://awareliquid.ai/en/guides-hypercode-vs-copilot): In-editor completion versus a long-task loop — when each one is the right tool.
 - [AI Valuation Tool](https://awareliquid.ai/valuation): Free AI-powered stock valuation. Enter a ticker, get DCF + Comps in seconds.
 - [Data Cleaning](https://awareliquid.ai/cleaning): Scanned archives into clean structured data — verified 100% table-digit accuracy.
-- [Demo](https://awareliquid.ai/demo): See HyperCode in action.
+- [Model Film](https://awareliquid.ai/demo): Watch the AwareLiquid model introduction film (O-Series + M1).
 - [Research](https://awareliquid.ai/research): Financial research use cases.
 - [API](https://awareliquid.ai/api): Developer API.
 - [Models](https://awareliquid.ai/models): Model and provider info.
@@ -39,7 +39,7 @@
 - [数据清洗](https://awareliquid.ai/cleaning): 扫描档案转结构化数据 —— 实测表格数字 100% 正确。
 - [每日 AI 晨报](https://awareliquid.ai/morning-notes/): 每个交易日 AI 生成的 A股晨报。
 - [估值快照](https://awareliquid.ai/snapshots/000001.html): A股个股估值快照示例(平安银行)。
-- [研究](https://awareliquid.ai/research) · [演示](https://awareliquid.ai/demo) · [关于](https://awareliquid.ai/about)
+- [研究](https://awareliquid.ai/research) · [模型短片](https://awareliquid.ai/demo) · [关于](https://awareliquid.ai/about)
 - [隐私](https://awareliquid.ai/privacy) · [条款](https://awareliquid.ai/terms)
 
 ## Technology
