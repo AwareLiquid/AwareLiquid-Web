@@ -568,6 +568,27 @@ textarea::placeholder{color:#b4b4c0}
 .footer-col h4{font-family:var(--font-label);font-size:11px;font-weight:500;letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--muted);margin-bottom:16px}
 .footer-col a{display:block;font-size:14px;color:var(--muted);margin-bottom:10px;transition:color .2s}
 .footer-col a:hover{color:var(--fg)}
+/* ECOSYSTEM / INCUBATION STRIP */
+.ecosystem-strip{border-top:1px solid var(--line);padding:26px 0}
+.ecosystem-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ecosystem-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ecosystem-copy .label{display:inline-flex;align-items:center}
+.ecosystem-title{font-family:var(--font-serif);font-size:16px;line-height:1.4;letter-spacing:-.01em;color:var(--fg)}
+.ecosystem-logos{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ecosystem-logo{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 20px;background:#fff;border:1px solid var(--line);border-radius:4px;transition:border-color .15s ease-out,transform .15s ease-out}
+.ecosystem-logo:hover{border-color:var(--fg);transform:translateY(-1px)}
+.ecosystem-logo img{display:block;width:auto;max-width:150px}
+.ecosystem-logo--nvidia img{height:22px}
+.ecosystem-logo--cyberport img{height:28px}
+.ecosystem-logo--cddjap img{height:40px}
+@media(max-width:720px){
+  .ecosystem-inner{align-items:flex-start;flex-direction:column;gap:18px}
+  .ecosystem-logos{gap:8px}
+  .ecosystem-logo{height:50px;padding:0 15px}
+  .ecosystem-logo--nvidia img{height:19px}
+  .ecosystem-logo--cyberport img{height:24px}
+  .ecosystem-logo--cddjap img{height:34px}
+}
 .footer-bottom{border-top:1px solid var(--line);padding:20px 0}
 .footer-bottom-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--muted)}
 .footer-bottom a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
@@ -1135,6 +1156,19 @@ html[dir="rtl"] .stat-n,html[dir="rtl"] .glance-n{direction:ltr}
       <a href="/v1/model" target="_blank">Model API</a>
       <a href="/health" target="_blank">Health</a>
     </nav>
+  </div>
+  <div class="ecosystem-strip">
+    <div class="container ecosystem-inner">
+      <div class="ecosystem-copy">
+        <span class="label"><span class="label-sq"></span>Incubation &amp; acceleration</span>
+        <span class="ecosystem-title">In official incubator &amp; accelerator programmes</span>
+      </div>
+      <div class="ecosystem-logos" aria-label="Official programmes">
+        <a class="ecosystem-logo ecosystem-logo--nvidia" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" title="NVIDIA"><img src="/static/brand/ecosystem/nvidia.svg" alt="NVIDIA" width="120" height="22" loading="lazy"></a>
+        <a class="ecosystem-logo ecosystem-logo--cyberport" href="https://www.cyberport.hk/" target="_blank" rel="noopener noreferrer" title="Cyberport"><img src="/static/brand/ecosystem/cyberport.png" alt="Cyberport" width="68" height="28" loading="lazy"></a>
+        <a class="ecosystem-logo ecosystem-logo--cddjap" href="https://www.draperdragon.com/partners/cyberport" target="_blank" rel="noopener noreferrer" title="CDDJAP — Cyberport × Draper Dragon Joint Accelerator"><img src="/static/brand/ecosystem/cddjap.png" alt="CDDJAP — Cyberport × Draper Dragon Joint Accelerator" width="50" height="40" loading="lazy"></a>
+      </div>
+    </div>
   </div>
   <div class="footer-bottom">
     <div class="container footer-bottom-inner">
