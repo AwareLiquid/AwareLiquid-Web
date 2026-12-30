@@ -1294,6 +1294,7 @@ const I18N={
     'footer.bottom':'© 2026 AwareLiquid · open research demo',
     'footer.entity':'深圳三体暗源科技有限公司 Shenzhen Sansi Dark Source Technology Co., Ltd 版权所有',
     'footer.built':'Built on',
+    'eco.label':'Incubation & Acceleration','eco.title':'In official incubator & accelerator programmes',
     'skip.demo':'Skip to demo',
     'nav.industries':'Industries',
     'rail.t1':'Constant-memory evidence extended from 128k to 1M tokens',
@@ -1456,7 +1457,7 @@ const I18N={
     'footer.research':'الأبحاث','footer.project':'المشروع','footer.legal':'قانوني',
     'footer.privacy':'سياسة الخصوصية','footer.terms':'شروط الاستخدام',
     'footer.bottom':'© 2026 AwareLiquid · عرض بحثي مفتوح','footer.entity':'深圳三体暗源科技有限公司 Shenzhen Sansi Dark Source Technology Co., Ltd 版权所有',
-    'footer.built':'مبني على','skip.demo':'انتقل إلى العرض',
+    'footer.built':'مبني على','eco.label':'الحضانة والتسريع','eco.title':'ضمن برامج الحضانة والتسريع الرسمية','skip.demo':'انتقل إلى العرض',
     'rail.t1':'دليل الذاكرة الثابتة ممتد من 128 ألف إلى مليون رمز',
     'rail.t2':'صحة بطارية على خلايا NASA حقيقية',
     'rail.t3':'تشخيص جذري لانحراف تدريب خاص بـ fp16',
@@ -1606,6 +1607,7 @@ const I18N={
     'footer.bottom':'© 2026 AwareLiquid · 开源研究演示',
     'footer.entity':'深圳三体暗源科技有限公司 Shenzhen Sansi Dark Source Technology Co., Ltd 版权所有',
     'footer.built':'基于',
+    'eco.label':'孵化与加速','eco.title':'入驻官方孵化器与加速计划',
     'skip.demo':'跳转到演示',
     'nav.industries':'行业',
     'rail.t1':'恒定内存证据从 128k 扩展到 1M tokens',
@@ -1940,6 +1942,12 @@ function applyPageLang(lang){
   if(fbSpan)fbSpan.innerHTML='<a href="/privacy">'+ti('footer.privacy2')+'</a> &nbsp;·&nbsp; '
     +'<a href="/terms">'+ti('footer.terms2')+'</a> &nbsp;·&nbsp; '
     +ti('footer.built')+' <a href="https://github.com/raminmh/liquid_time_constant_networks" target="_blank" rel="noopener noreferrer">MIT LNN</a>';
+
+  // ecosystem strip: incubation & acceleration label + title
+  const ecoLabel=document.querySelector('.ecosystem-copy .label');
+  if(ecoLabel)ecoLabel.innerHTML='<span class="label-sq"></span>'+ti('eco.label');
+  const ecoTitle=document.querySelector('.ecosystem-title');
+  if(ecoTitle)ecoTitle.textContent=ti('eco.title');
 
   // all other selectors
   for(const [sel,key,type] of I18N_MAP){
