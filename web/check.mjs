@@ -11,7 +11,7 @@
  * server-generated routes that have no local file, and utility/redirect pages.
  */
 
-import { readFileSync, readdirSync } from "node:fs"
+import { existsSync, readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -63,6 +63,10 @@ const EXCLUDED = new Set([
 for (const key of pageKeys) {
   const norm = key.endsWith("/index") ? key.slice(0, -"/index".length) : key
   if (EXCLUDED.has(key) || EXCLUDED.has(norm) || isGenerated(norm)) continue
+  const p1 = path.join(web, key + '.html')
+  const p2 = path.join(web, key.replace(/\/index$/, '') + '/index.html')
+  const pf = existsSync(p1) ? p1 : (existsSync(p2) ? p2 : null)
+  if (pf && /<meta name="robots" content="noindex/i.test(readFileSync(pf, 'utf8'))) continue
   if (!listed.has(key) && !listed.has(norm)) {
     fail(`sitemap.xml: /${key} exists but is not listed, so it will not be crawled`)
   }
